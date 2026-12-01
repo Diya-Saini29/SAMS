@@ -1,6 +1,7 @@
 import { Plane } from 'lucide-react';
 import { flightsApi } from '../lib/api';
 import ResourcePage from '../components/ResourcePage';
+import { useAuth } from '../context/AuthContext';
 
 const badge = (s) => (
   <span
@@ -19,10 +20,14 @@ const badge = (s) => (
 );
 
 export default function Flights() {
+  const { user, can } = useAuth();
+  // Urgent path (SRS FR-6.4): only the Flight Ops supervisor may cancel now and have it reviewed later
+  const canUrgent = user?.role === 'department_supervisor' && user?.department === 'FLIGHT_OPS';
   return (
     <ResourcePage
       title="Flights"
-      
+      subtitle={can('flights', 'update') ? 'Cancelling, moving departure by more than 60 min, or deleting needs Central Admin approval.' : undefined}
+      resource="flights"
       icon={Plane}
       api={flightsApi}
       searchKeys={[
@@ -104,6 +109,13 @@ export default function Flights() {
             'Arrived',
             'Cancelled',
           ],
+        },
+        {
+          key: 'urgentReason',
+          label: 'Urgent reason (optional) — fill only to cancel NOW without waiting for approval',
+          type: 'textarea',
+          required: false,
+          showIf: (form) => canUrgent && form.status === 'Cancelled',
         },
       ]}
       columns={[

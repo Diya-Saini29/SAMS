@@ -8,6 +8,7 @@ export function AuthProvider({children}){
  const login=async credentials=>{const r=await authApi.login(credentials);localStorage.setItem('sams_token',r.data.data.token);localStorage.setItem('sams_user',JSON.stringify(r.data.data.user));setUser(r.data.data.user);return r.data.data.user};
  const register=async payload=>{const r=await authApi.register(payload);localStorage.setItem('sams_token',r.data.data.token);localStorage.setItem('sams_user',JSON.stringify(r.data.data.user));setUser(r.data.data.user);return r.data.data.user};
  const logout=()=>{localStorage.removeItem('sams_token');localStorage.removeItem('sams_user');setUser(null)};
- return <AuthContext.Provider value={useMemo(()=>({user,loading,login,register,logout}),[user,loading])}>{children}</AuthContext.Provider>
-}
+ // can('flights','create') — mirrors the backend permission table (the backend still enforces it)
+ const can=(resource,action='read')=>Boolean(user?.permissions?.[resource]?.[action]);
+ return <AuthContext.Provider value={useMemo(()=>({user,loading,login,register,logout,can}),[user,loading])}>{children}</AuthContext.Provider>}
 export const useAuth=()=>useContext(AuthContext);
