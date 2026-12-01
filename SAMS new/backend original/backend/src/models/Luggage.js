@@ -21,6 +21,14 @@ const luggageSchema = new mongoose.Schema(
       required: true,
     },
 
+    // Optional link to the passenger's account (SRS 5.1) — used so a
+    // passenger can see only their own bags
+    passenger: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      default: null,
+    },
+
     weight: {
       type: Number,
       required: true,

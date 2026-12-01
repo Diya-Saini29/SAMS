@@ -9,48 +9,23 @@ const {
 } = require("../controllers/transportationController");
 
 const protect = require("../middleware/authMiddleware");
-const authorizeRoles = require("../middleware/roleMiddleware");
+const authorize = require("../middleware/authorize");
+const validateId = require("../middleware/validateId");
+const checkVersion = require("../middleware/checkVersion");
+const Transportation = require("../models/Transportation");
+const validateFlightRef = require("../middleware/validateFlightRef");
 
 const router = express.Router();
 
-// Schedule transportation
-router.post(
-  "/",
-  protect,
-  authorizeRoles("admin", "transport_operator"),
-  createTransportation
-);
+// A badly formed :id answers 404 "Transportation record not found" instead of a raw database error
+router.param("id", validateId("Transportation record"));
 
-// Get all transportation records
-router.get(
-  "/",
-  protect,
-  authorizeRoles("admin", "staff", "passenger", "transport_operator"),
-  getTransportation
-);
-
-// Get one transportation record
-router.get(
-  "/:id",
-  protect,
-  authorizeRoles("admin", "staff", "passenger", "transport_operator"),
-  getTransportationById
-);
-
-// Update transportation
-router.put(
-  "/:id",
-  protect,
-  authorizeRoles("admin", "transport_operator"),
-  updateTransportation
-);
-
-// Delete transportation
-router.delete(
-  "/:id",
-  protect,
-  authorizeRoles("admin"),
-  deleteTransportation
-);
+// Who may do what is defined in src/config/permissions.js ("transportation").
+// checkVersion refuses a save if someone else changed the record first (SRS NFR-5, TC-15).
+router.post("/", protect, authorize("transportation", "create"), validateFlightRef, createTransportation);
+router.get("/", protect, authorize("transportation", "read"), getTransportation);
+router.get("/:id", protect, authorize("transportation", "read"), getTransportationById);
+router.put("/:id", protect, authorize("transportation", "update"), checkVersion(Transportation, "transport record"), validateFlightRef, updateTransportation);
+router.delete("/:id", protect, authorize("transportation", "delete"), deleteTransportation);
 
 module.exports = router;

@@ -1,4 +1,6 @@
 const mongoose = require("mongoose");
+const { ROLE_VALUES, LEGACY_ROLE_MAP } = require("../config/roles");
+const { DEPARTMENT_CODES } = require("../config/departments");
 
 const userSchema = new mongoose.Schema(
   {
@@ -24,14 +26,22 @@ const userSchema = new mongoose.Schema(
     role: {
       type: String,
       required: true,
-      enum: [
-        "admin",
-        "staff",
-        "airline_staff",
-        "passenger",
-        "visitor",
-        "transport_operator",
-      ],
+      // New roles + old prototype roles (old ones are mapped automatically
+      // and converted by `npm run migrate:roles`)
+      enum: [...ROLE_VALUES, ...Object.keys(LEGACY_ROLE_MAP)],
+    },
+
+    // Only for department_staff / department_supervisor
+    department: {
+      type: String,
+      enum: [...DEPARTMENT_CODES, null],
+      default: null,
+    },
+
+    // Inactive users cannot log in or use the API
+    active: {
+      type: Boolean,
+      default: true,
     },
   },
   {

@@ -1,9 +1,23 @@
 const Staff = require("../models/Staff");
+const pickFields = require("../utils/pickFields");
+const { recordAudit, changes } = require("../services/auditService");
+
+// The only fields a client may send (no _id, timestamps or "$" operators)
+const STAFF_FIELDS = ["employeeId", "name", "department", "role", "contactNumber", "shift", "status"];
 
 // Create staff
 const createStaff = async (req, res) => {
   try {
-    const staff = await Staff.create(req.body);
+    const staff = await Staff.create(pickFields(req.body, STAFF_FIELDS));
+
+    // Audit trail (SRS FR-7.2)
+    await recordAudit({
+      user: req.user,
+      action: "STAFF_CREATED",
+      entityType: "Staff",
+      entityId: staff._id,
+      after: changes({}, staff, STAFF_FIELDS).after,
+    });
 
     res.status(201).json({
       success: true,
@@ -63,9 +77,10 @@ const getStaffById = async (req, res) => {
 // Update staff
 const updateStaff = async (req, res) => {
   try {
+    const before = await Staff.findById(req.params.id);
     const staff = await Staff.findByIdAndUpdate(
       req.params.id,
-      req.body,
+      pickFields(req.body, STAFF_FIELDS),
       {
         new: true,
         runValidators: true,
@@ -76,6 +91,19 @@ const updateStaff = async (req, res) => {
       return res.status(404).json({
         success: false,
         message: "Staff member not found",
+      });
+    }
+
+    // Audit trail: only the fields that changed (SRS FR-7.2)
+    const diff = changes(before, staff, STAFF_FIELDS);
+    if (diff.changed) {
+      await recordAudit({
+        user: req.user,
+        action: "STAFF_UPDATED",
+        entityType: "Staff",
+        entityId: staff._id,
+        before: diff.before,
+        after: diff.after,
       });
     }
 
@@ -103,6 +131,14 @@ const deleteStaff = async (req, res) => {
         message: "Staff member not found",
       });
     }
+
+    await recordAudit({
+      user: req.user,
+      action: "STAFF_DELETED",
+      entityType: "Staff",
+      entityId: staff._id,
+      before: changes(staff, {}, STAFF_FIELDS).before,
+    });
 
     res.status(200).json({
       success: true,

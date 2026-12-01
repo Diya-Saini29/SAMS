@@ -9,48 +9,23 @@ const {
 } = require("../controllers/luggageController");
 
 const protect = require("../middleware/authMiddleware");
-const authorizeRoles = require("../middleware/roleMiddleware");
+const authorize = require("../middleware/authorize");
+const validateId = require("../middleware/validateId");
+const checkVersion = require("../middleware/checkVersion");
+const Luggage = require("../models/Luggage");
+const validateFlightRef = require("../middleware/validateFlightRef");
 
 const router = express.Router();
 
-// Create luggage
-router.post(
-  "/",
-  protect,
-  authorizeRoles("admin", "staff"),
-  createLuggage
-);
+// A badly formed :id answers 404 "Luggage not found" instead of a raw database error
+router.param("id", validateId("Luggage"));
 
-// Get all luggage
-router.get(
-  "/",
-  protect,
-  authorizeRoles("admin", "staff", "passenger"),
-  getLuggage
-);
-
-// Get one luggage record
-router.get(
-  "/:id",
-  protect,
-  authorizeRoles("admin", "staff", "passenger"),
-  getLuggageById
-);
-
-// Update luggage
-router.put(
-  "/:id",
-  protect,
-  authorizeRoles("admin", "staff"),
-  updateLuggage
-);
-
-// Delete luggage
-router.delete(
-  "/:id",
-  protect,
-  authorizeRoles("admin", "staff"),
-  deleteLuggage
-);
+// Who may do what is defined in src/config/permissions.js ("luggage").
+// checkVersion refuses a save if someone else changed the record first (SRS NFR-5, TC-15).
+router.post("/", protect, authorize("luggage", "create"), validateFlightRef, createLuggage);
+router.get("/", protect, authorize("luggage", "read"), getLuggage);
+router.get("/:id", protect, authorize("luggage", "read"), getLuggageById);
+router.put("/:id", protect, authorize("luggage", "update"), checkVersion(Luggage, "bag"), validateFlightRef, updateLuggage);
+router.delete("/:id", protect, authorize("luggage", "delete"), deleteLuggage);
 
 module.exports = router;

@@ -1,12 +1,16 @@
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
+const { ROLES, normalizeRole } = require("../config/roles");
+const toUserResponse = require("../utils/userResponse");
 
 const generateToken = (user) => {
+  const { role, department } = normalizeRole(user);
   return jwt.sign(
     {
       id: user._id,
-      role: user.role,
+      role,
+      department,
     },
     process.env.JWT_SECRET,
     {
@@ -15,19 +19,27 @@ const generateToken = (user) => {
   );
 };
 
-// Register a new user
+// Public self-registration — always creates a PASSENGER (SRS FR-1.2).
+// Any role/department sent by the client is ignored.
 const register = async (req, res) => {
   try {
-    const { name, email, password, role } = req.body;
+    const { name, email, password } = req.body || {};
 
-    if (!name || !email || !password || !role) {
+    if (!name || !email || !password) {
       return res.status(400).json({
         success: false,
-        message: "Name, email, password and role are required",
+        message: "Name, email and password are required",
       });
     }
 
-    const existingUser = await User.findOne({ email });
+    if (String(password).length < 6) {
+      return res.status(400).json({
+        success: false,
+        message: "Password must be at least 6 characters",
+      });
+    }
+
+    const existingUser = await User.findOne({ email: String(email).toLowerCase().trim() });
 
     if (existingUser) {
       return res.status(409).json({
@@ -42,29 +54,24 @@ const register = async (req, res) => {
       name,
       email,
       password: hashedPassword,
-      role,
+      role: ROLES.PASSENGER,
+      department: null,
     });
-
-    const token = generateToken(user);
 
     return res.status(201).json({
       success: true,
-      message: "User registered successfully",
+      message: "Passenger account created successfully",
       data: {
-        token,
-        user: {
-          id: user._id,
-          name: user.name,
-          email: user.email,
-          role: user.role,
-        },
+        token: generateToken(user),
+        user: toUserResponse(user),
       },
     });
   } catch (error) {
+    // Details go to the server log only, never to the user (SRS NFR-8)
+    console.error("Registration failed:", error.message);
     return res.status(500).json({
       success: false,
       message: "Registration failed",
-      error: error.message,
     });
   }
 };
@@ -72,7 +79,7 @@ const register = async (req, res) => {
 // Login existing user
 const login = async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { email, password } = req.body || {};
 
     if (!email || !password) {
       return res.status(400).json({
@@ -81,44 +88,36 @@ const login = async (req, res) => {
       });
     }
 
-    const user = await User.findOne({ email });
+    const user = await User.findOne({ email: String(email).toLowerCase().trim() });
 
-    if (!user) {
+    if (!user || !(await bcrypt.compare(password, user.password))) {
       return res.status(401).json({
         success: false,
         message: "Invalid email or password",
       });
     }
 
-    const passwordMatch = await bcrypt.compare(password, user.password);
-
-    if (!passwordMatch) {
-      return res.status(401).json({
+    if (user.active === false) {
+      return res.status(403).json({
         success: false,
-        message: "Invalid email or password",
+        message: "Your account is deactivated. Contact the administrator.",
       });
     }
-
-    const token = generateToken(user);
 
     return res.status(200).json({
       success: true,
       message: "Login successful",
       data: {
-        token,
-        user: {
-          id: user._id,
-          name: user.name,
-          email: user.email,
-          role: user.role,
-        },
+        token: generateToken(user),
+        user: toUserResponse(user),
       },
     });
   } catch (error) {
+    // Details go to the server log only, never to the user (SRS NFR-8)
+    console.error("Login failed:", error.message);
     return res.status(500).json({
       success: false,
       message: "Login failed",
-      error: error.message,
     });
   }
 };
