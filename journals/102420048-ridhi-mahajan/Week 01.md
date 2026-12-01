@@ -1,6 +1,6 @@
 # Week 1 — Project Planning & Proposal
 
-### Diya Saini (1024240057)
+### Diya Saini
 
 * Participated in the initial project ideation and selection of **SAMS**.
 * Contributed to identifying the problem of managing airport operations through a centralized system.
@@ -8,7 +8,7 @@
 * Contributed to the preparation of the project proposal and pitch.
 * Participated in team discussions regarding the technical approach and backend requirements.
 
-### Ishika Jain (1024240066)
+### Ishika Jain
 
 * Participated in project idea generation and finalization of the **Smart Airport Management System**.
 * Contributed to problem identification and defining the objectives of the system.
@@ -17,7 +17,7 @@
 * Participated in discussions regarding the overall system architecture and backend planning.
 
 
-### Ridhi Mahajan (1024240048)
+### Ridhi Mahajan
 
 * Participated in the initial brainstorming and selection of the SAMS project idea.
 * Contributed to defining the problem statement, objectives, and proposed solution.
@@ -26,7 +26,7 @@
 * Contributed to planning the frontend structure and modules required for the system.
 
 
-### Priyanka (1024240053)
+### Priyanka
 
 * Participated in brainstorming and finalization of the SAMS project idea.
 * Contributed to the problem statement, objectives, and proposed solution.
