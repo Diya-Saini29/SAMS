@@ -1,0 +1,2383 @@
+\documentclass[12pt,a4paper]{report}
+
+% ---------------------------------------------------------
+% PACKAGES
+% ---------------------------------------------------------
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{chngcntr}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,shapes.multipart,shapes.misc,arrows.meta,positioning,fit,backgrounds,calc}
+
+% ---------------------------------------------------------
+% GENERAL FORMATTING
+% ---------------------------------------------------------
+\onehalfspacing
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\titleformat{\chapter}
+  {\normalfont\bfseries\Large}
+  {\thechapter.}
+  {1em}
+  {}
+
+\titleformat{\section}
+  {\normalfont\bfseries\large}
+  {\thesection}
+  {1em}
+  {}
+
+\titleformat{\subsection}
+  {\normalfont\bfseries\normalsize}
+  {\thesubsection}
+  {1em}
+  {}
+
+% ---------------------------------------------------------
+% HEADER / FOOTER
+% ---------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Smart Airport Management System}
+\fancyhead[R]{Group 5}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+
+% ---------------------------------------------------------
+% TABLE NUMBERING
+% ---------------------------------------------------------
+\counterwithout{table}{chapter}
+\renewcommand{\thetable}{\Roman{table}}
+
+% ---------------------------------------------------------
+% FIGURE NUMBERING
+% ---------------------------------------------------------
+\counterwithout{figure}{chapter}
+\renewcommand{\thefigure}{\arabic{figure}}
+
+% ---------------------------------------------------------
+% HELPERS
+% ---------------------------------------------------------
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.15}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\tabcolsep}{4pt}
+% allow line breaks after underscores inside code words
+\newcommand{\ttt}[1]{\texttt{#1}}
+\let\oldunderscore\_
+\renewcommand{\_}{\oldunderscore\discretionary{}{}{}}
+
+% Diagram styles
+\tikzset{
+  >=Stealth,
+  box/.style={draw,rounded corners=2pt,align=center,font=\small,inner sep=4pt},
+  proc/.style={draw,circle,align=center,font=\scriptsize,minimum size=2.1cm,inner sep=1pt},
+  ent/.style={draw,rectangle,align=center,font=\small,minimum width=2.6cm,minimum height=0.9cm,fill=gray!10},
+  usecase/.style={draw,ellipse,align=center,font=\scriptsize,minimum width=4.3cm,minimum height=0.85cm,inner sep=1pt},
+  act/.style={draw,rounded corners=6pt,align=center,font=\scriptsize,minimum width=5.2cm,minimum height=0.75cm,fill=gray!6},
+  dec/.style={draw,diamond,aspect=2.6,align=center,font=\scriptsize,inner sep=1pt,fill=gray!6},
+  flow/.style={->,thick},
+  lbl/.style={font=\scriptsize,fill=white,inner sep=1pt},
+  cls/.style={draw,rectangle split,rectangle split parts=2,align=left,font=\scriptsize,inner sep=3pt,rectangle split part fill={gray!18,white}},
+}
+
+% Stick-figure actor
+\newcommand{\actor}[3]{% name, position, label
+  \begin{scope}[shift={#2}]
+    \draw[thick] (0,0.55) circle (0.18);
+    \draw[thick] (0,0.37) -- (0,-0.15);
+    \draw[thick] (-0.3,0.2) -- (0.3,0.2);
+    \draw[thick] (0,-0.15) -- (-0.22,-0.55);
+    \draw[thick] (0,-0.15) -- (0.22,-0.55);
+    \node[font=\scriptsize,align=center] at (0,-0.85) {#3};
+    \coordinate (#1) at (0,0.1);
+  \end{scope}}
+
+% ---------------------------------------------------------
+% DOCUMENT
+% ---------------------------------------------------------
+\begin{document}
+
+% =========================================================
+% TITLE PAGE
+% =========================================================
+\begin{titlepage}
+\centering
+
+\vspace*{1cm}
+
+{\Large \textbf{THAPAR INSTITUTE OF ENGINEERING AND TECHNOLOGY}}\\
+\vspace{0.3cm}
+{\large Patiala, Punjab}\\
+
+\vspace{1.5cm}
+
+{\Large \textbf{COMPUTER SCIENCE AND ENGINEERING DEPARTMENT}}
+
+\vspace{1.5cm}
+
+{\LARGE \textbf{SMART AIRPORT MANAGEMENT SYSTEM}}\\[0.4cm]
+{\Large \textbf{(SAMS)}}
+
+\vspace{1.2cm}
+
+{\large \textbf{End-Semester Evaluation}}
+
+\vspace{1.5cm}
+
+\textbf{Submitted By}
+
+\vspace{0.5cm}
+
+\begin{tabular}{ll}
+1024240048 & Ridhi Mahajan\\
+1024240053 & Priyanka\\
+1024240057 & Diya Saini\\
+1024240066 & Ishika Jain\\
+\end{tabular}
+
+\vspace{1cm}
+
+\textbf{Group 5}
+
+\vspace{1cm}
+
+\textbf{Faculty}\\
+Anushka Chaudary
+
+\vfill
+
+{\large \textbf{BE Third Year, Computer Science and Engineering}}\\
+\vspace{0.3cm}
+{\large \textbf{December 2026}}
+
+\end{titlepage}
+
+% =========================================================
+% TABLE OF CONTENTS
+% =========================================================
+\pagenumbering{roman}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\clearpage
+\pagenumbering{arabic}
+% =========================================================
+% CHAPTER 1
+% =========================================================
+\chapter{Project Selection Phase}
+
+\section{Software Bid with Higher-Order Goal}
+
+The Smart Airport Management System (SAMS) is a centralized, web-based platform that brings the day-to-day operational information of an airport into one application. A public flight board, passenger journeys and a separate workspace for each airport department (Flight Operations, Baggage Handling, Ground Transport, Maintenance and Passenger Services), together with Central Administration, are all served by the same React frontend, Express.js REST API and MongoDB database.
+
+Departments in SAMS are linked by \emph{events}. When something significant changes in one department (for example a flight is delayed, a bag is reported lost or a jet bridge at a gate breaks down), the change is stored as an operational event. Configurable impact rules then automatically notify the other departments that are affected, create follow-up tasks for them, and record every step in an incident timeline and an append-only audit log. Sensitive changes, such as cancelling a flight, need approval before they take effect, and tasks that pass their due time are escalated automatically.
+
+The higher-order goal of SAMS is therefore not only to store airport information in one place, but to provide \textbf{coordinated and accountable cross-department operations}: every department sees what concerns it, acts on it, and leaves a verifiable record of who did what and when.
+
+\subsection*{Time-to-Value}
+
+SAMS is designed as a modular web application in which each department receives its own workspace immediately after login, without separate standalone systems for each category. One login takes every user directly to the dashboard of their role and department, so time is not lost switching between different applications.
+
+The system can be demonstrated within minutes: a single seed command (\ttt{npm run seed:reset}) loads a complete, realistic demo airport with thirteen accounts, six flights, seven bags, three transport services, a lost-bag incident with an already-overdue task, a pending flight-cancellation request, a gate maintenance issue and a passenger enquiry. All dates in the demo data are generated relative to the current day, so the dashboards always show live-looking information.
+
+\subsection*{Problem Statement}
+
+Airport operations involve several categories of information, including flight details, luggage records, ground transport, equipment maintenance, passenger enquiries, visitor passes and staff information. These categories are owned by different departments, but an event in one category frequently affects the others: a delayed flight affects cab and shuttle pick-ups and baggage loading; a broken jet bridge affects gate assignment; a lost bag affects both the passenger and Flight Operations.
+
+When these categories are managed separately, information is difficult to access, important changes are not communicated to the departments that depend on them, there is no clear record of who changed what, and high-impact changes (such as cancelling a flight) can be made without any review. A centralized and coordinated management platform is therefore required.
+
+\subsection*{Proposed Solution}
+
+SAMS provides a centralized web-based management system consisting of:
+
+\begin{itemize}
+    \item Secure user authentication with JWT (one-day expiry) and bcrypt password hashing.
+    \item Five roles (Passenger, Department Staff, Department Supervisor, Central Admin, Super Admin) combined with five airport departments.
+    \item A single server-side permission matrix that is checked on every request.
+    \item Flight, luggage, ground transport, visitor and staff management.
+    \item Baggage issue and maintenance issue reporting.
+    \item A public portal (no login) with the flight board, ground transport and published announcements.
+    \item Passenger self-registration, passenger journeys of one to four connecting flights, and personal alerts.
+    \item Service enquiries and passenger updates handled by Passenger Services.
+    \item An event engine with impact rules that creates notifications and follow-up tasks automatically.
+    \item Incident timelines and an append-only audit log.
+    \item An approval workflow for sensitive changes, including an urgent path and post-review.
+    \item Automatic overdue-task escalation to supervisors and then to Central Administration.
+    \item Optimistic concurrency control that refuses stale edits.
+    \item Role-specific dashboards, a Central Administration overview, database-derived reports and a settings page.
+\end{itemize}
+
+The earlier prototype of the project was administrator-centric. The current system provides dedicated frontend workflows for every role and department.
+
+\section{Technology Stack}
+
+The project uses a three-layer web application architecture consisting of a React frontend, an Express.js backend and a MongoDB database. Versions in Table~\ref{tab:stack} are the versions resolved in the project's \ttt{package-lock.json} files.
+
+\begin{longtable}{L{4.2cm}L{2.2cm}L{8.2cm}}
+\caption{Technology Stack}\label{tab:stack}\\
+\toprule
+\textbf{Technology} & \textbf{Version} & \textbf{Purpose}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Technology} & \textbf{Version} & \textbf{Purpose}\\
+\midrule
+\endhead
+\multicolumn{3}{l}{\textit{Frontend}}\\
+React.js / React DOM & 18.3.1 & Component-based user interface\\
+Vite & 8.2.2 & Development server and production build tool\\
+@vitejs/plugin-react & 6.1.1 & React support for Vite\\
+React Router (react-router-dom) & 7.18.3 & Client-side routing, protected and permission-guarded routes\\
+Axios & 1.20.0 & HTTP client with request/response interceptors for the REST API\\
+Tailwind CSS & 3.4.19 & Utility CSS (base layer) together with a custom stylesheet\\
+PostCSS / Autoprefixer & 8.5.28 / 10.5.5 & CSS processing and vendor prefixes\\
+Recharts & 2.15.4 & Bar and pie charts on the administrator dashboard\\
+lucide-react & 0.468.0 & Icon set used across the interface\\
+\midrule
+\multicolumn{3}{l}{\textit{Backend}}\\
+Node.js & 20 or newer & Backend JavaScript runtime (also provides \ttt{fetch} used by the test tools)\\
+Express.js & 5.2.1 & REST API and backend server framework\\
+Mongoose & 9.9.5 & Object Data Modeling for MongoDB, schemas and validation\\
+jsonwebtoken & 9.0.3 & JWT generation and verification\\
+bcryptjs & 3.0.3 & Password hashing (cost factor 10) and verification\\
+cors & 2.8.6 & Cross-Origin Resource Sharing limited to \ttt{CLIENT\_ORIGIN}\\
+dotenv & 17.4.2 & Loads configuration from the \ttt{.env} file\\
+nodemon & 3.1.14 & Automatic restart during development (\ttt{npm run dev})\\
+\midrule
+\multicolumn{3}{l}{\textit{Data and tooling}}\\
+MongoDB Atlas & -- & Cloud database, connected over TLS\\
+Git / GitHub & -- & Version control and project collaboration\\
+\bottomrule
+\end{longtable}
+
+\section{Evaluation Criteria}
+
+The system is evaluated according to the following criteria:
+
+\begin{itemize}
+    \item Correctness of authentication, registration and protected API access.
+    \item Correct enforcement of the permission matrix for every role and department (server-side).
+    \item Data scoping: passengers see only their own journeys, bags, enquiries and alerts.
+    \item Functionality of the operational CRUD modules and issue reporting.
+    \item Correct and idempotent event processing (notifications and tasks created exactly once).
+    \item Correctness of the approval workflow, including the rule that nobody approves their own request.
+    \item Correct overdue escalation, and no escalation of resolved tasks.
+    \item Completeness and ordering of incident timelines; immutability of the audit log.
+    \item Detection of stale concurrent updates (HTTP 409).
+    \item Performance targets: p95 API response time, first page load and event-to-notification time.
+    \item Usability of the role-specific dashboards and maintainability of the implementation.
+\end{itemize}
+
+\section{Scalability}
+
+The modular architecture allows new airport departments, resources and role-specific interfaces to be added without redesigning the system. Departments are defined in one configuration file and are marked either \ttt{core} (Flight Operations, Baggage Handling, Ground Transport) or \ttt{phased} (Maintenance, Passenger Services), which reflects how the system was extended in phases. Access rules live in one permission matrix, impact rules are stored in the database, and approval and escalation policies are configuration objects, so behaviour can be extended mostly by configuration.
+
+The REST API and the separate frontend and backend layers allow each layer to be extended, deployed and scaled independently. Event processing is idempotent and a recovery job retries unprocessed events, which is a foundation for moving to a message queue in a larger deployment.
+
+\section{Risks and Mitigations}
+
+\begin{itemize}
+    \item \textbf{Unauthorized API access:} every protected route uses JWT authentication followed by the \ttt{authorize(resource, action)} middleware. The user is reloaded from the database on every request, so deactivation and role changes take effect immediately.
+    \item \textbf{Privilege escalation through registration:} public registration ignores any role sent by the client and always creates a Passenger.
+    \item \textbf{Hidden database operators in request bodies:} a field allow-list (\ttt{pickFields}) keeps only known model fields, so a body such as \ttt{\{"\$set": \{"status": "Cancelled"\}\}} cannot bypass the approval check.
+    \item \textbf{Invalid database data:} Mongoose schemas define required fields, enumerations, minimum values and unique keys; luggage and transport must reference an existing flight.
+    \item \textbf{Unreviewed high-impact changes:} cancellations, large reschedules, deletions and role changes go through the approval workflow.
+    \item \textbf{Lost or duplicated coordination messages:} events are persisted first and processed idempotently; a recovery job retries failed processing.
+    \item \textbf{Overlooked tasks:} automatic overdue escalation alerts supervisors and Central Administration.
+    \item \textbf{Concurrent edits:} an optimistic version check refuses a save if someone else saved the record first.
+    \item \textbf{Leaking internal details:} unknown routes and errors return short JSON messages; stack traces stay in the server log.
+    \item \textbf{Leaking personal data:} Flight Operations receives bag summaries without passenger names, the public API returns only allow-listed fields, and Passenger Services sees passenger counts rather than identities.
+    \item \textbf{Secret exposure:} \ttt{.env} is excluded by \ttt{.gitignore}; secrets must be rotated if a \ttt{.env} file is ever shared.
+\end{itemize}
+
+\section{Summary}
+
+SAMS provides a centralized and coordinated software solution for managing airport operational information. The project combines a React frontend, an Express.js backend, a MongoDB database, JWT authentication, a role-and-department permission model, an event engine, approvals, escalation, incident timelines and auditing into a modular web application with a dedicated workspace for every type of user.
+
+\section{Project Overview}
+
+The system follows a centralized workflow in which users interact with the React frontend, requests are sent through the Axios communication layer, and the Express.js backend authenticates the request, checks the permission matrix, applies business rules, stores data through Mongoose models and, where needed, raises operational events that coordinate other departments.
+
+\subsection*{Users and Roles}
+
+A \emph{role} defines what a user may do; a \emph{department} defines where a staff member works. Only Department Staff and Department Supervisors belong to a department.
+
+\begin{table}[H]
+\centering
+\caption{Roles in SAMS}\label{tab:roles}
+\begin{tabular}{L{3.6cm}L{3.2cm}L{7.6cm}}
+\toprule
+\textbf{Role} & \textbf{Stored value} & \textbf{Responsibilities}\\
+\midrule
+Passenger & \ttt{passenger} & Self-registers, manages own journeys, sees own bags, enquiries and alerts.\\
+Department Staff & \ttt{department\_staff} & Works in one department; edits only what the department owns; works on department tasks.\\
+Department Supervisor & \ttt{department\_supervisor} & Everything staff can do, plus assigns tasks, receives overdue escalations, uses the urgent path (Flight Ops) or delegated approval (Ground Transport).\\
+Central Admin & \ttt{central\_admin} & Manages users, visitors and staff; approves sensitive changes; reviews urgent changes; reads all tasks, incidents and the audit log.\\
+Super Admin & \ttt{super\_admin} & Always allowed; the only role that can create Central Admin or Super Admin accounts and apply sensitive changes directly.\\
+Public user (not a role) & -- & Uses the public portal without logging in.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Departments}
+
+\begin{table}[H]
+\centering
+\caption{Airport Departments}\label{tab:departments}
+\begin{tabular}{L{4cm}L{4.2cm}L{1.6cm}L{4.6cm}}
+\toprule
+\textbf{Code} & \textbf{Name} & \textbf{Phase} & \textbf{Owns (may edit)}\\
+\midrule
+\ttt{FLIGHT\_OPS} & Flight Operations & core & Flights\\
+\ttt{BAGGAGE} & Baggage Handling & core & Luggage, baggage issues\\
+\ttt{GROUND\_TRANSPORT} & Ground Transport & core & Transport services\\
+\ttt{MAINTENANCE} & Maintenance & phased & Maintenance issues\\
+\ttt{PASSENGER\_SERVICES} & Passenger Services & phased & Enquiry replies, passenger updates, announcements\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Evolution from the Prototype Roles}
+
+The first prototype used the roles Admin, Staff, Airline Staff, Visitor and Transportation Operator. These are still accepted in the User schema so that old accounts keep working, and they are mapped automatically to the new model (and converted permanently by \ttt{npm run migrate:roles}).
+
+\begin{table}[H]
+\centering
+\caption{Mapping of Prototype Roles to the Current Model}\label{tab:legacy}
+\begin{tabular}{L{4cm}L{4.5cm}L{5.5cm}}
+\toprule
+\textbf{Prototype role} & \textbf{New role} & \textbf{Department}\\
+\midrule
+\ttt{admin} & Central Admin & --\\
+\ttt{airline\_staff} & Department Staff & Flight Operations\\
+\ttt{staff} & Department Staff & Baggage Handling\\
+\ttt{transport\_operator} & Department Staff & Ground Transport\\
+\ttt{visitor} & Passenger & -- (visitor login role retired)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Visitors are still managed as \emph{records} (visitor passes) by Central Administration; they no longer log in.
+
+\subsection*{Managed Categories}
+
+The system manages the following categories of information:
+
+\begin{itemize}
+    \item Users, roles and departments
+    \item Flights
+    \item Luggage and baggage issues
+    \item Ground transport services
+    \item Maintenance issues (equipment and gates)
+    \item Passenger journeys, service enquiries and passenger updates
+    \item Announcements (draft and published)
+    \item Visitors (visitor passes) and staff records
+    \item Operational events, impact rules, notifications and tasks (action items)
+    \item Change requests (approvals) and the audit log
+\end{itemize}
+
+\subsection*{System Components}
+
+The main components of SAMS are:
+
+\begin{itemize}
+    \item Authentication context with the user's permission matrix (frontend)
+    \item Login guard and per-page permission guard (frontend routes)
+    \item Axios API layer with token interceptor (frontend)
+    \item Role/department workspaces and shared UI components (frontend)
+    \item Express REST API with JSON error handling (backend)
+    \item Middleware: \ttt{protect}, \ttt{authorize}, \ttt{validateId}, \ttt{validateFlightRef}, \ttt{checkVersion}
+    \item Configuration: roles, departments, permissions, impact rules, approvals, escalation rules
+    \item Controllers (one per resource) and services (events, audit, applying changes, change requests, escalation)
+    \item Background timers: event recovery and overdue escalation
+    \item Mongoose models (18 collections) in MongoDB Atlas
+\end{itemize}
+% =========================================================
+% CHAPTER 2
+% =========================================================
+\chapter{Analysis Phase}
+
+\section{Use-Case Analysis}
+
+Figure~\ref{fig:usecase} shows the actors of SAMS and the operations available to each of them. Unlike the earlier administrator-centric prototype, every actor now has a dedicated frontend workflow. A Department Supervisor inherits every use case of Department Staff, and a Super Admin inherits every use case of Central Admin; both relations are drawn as generalizations.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+  % system boundary
+  \draw[thick,rounded corners=4pt] (1.4,-1.4) rectangle (13.6,15.0);
+  \node[font=\small\bfseries,anchor=north] at (7.5,14.95) {Smart Airport Management System};
+  % column A
+  \node[usecase] (a1) at (4.3,13.6) {View public flight board,\\transport \& announcements};
+  \node[usecase] (a2) at (4.3,12.3) {Register passenger account};
+  \node[usecase] (a3) at (4.3,11.0) {Log in / view own profile};
+  \node[usecase] (a4) at (4.3,9.7) {Manage own journeys\\(1--4 connecting flights)};
+  \node[usecase] (a5) at (4.3,8.4) {View own bags \&\\journey alerts};
+  \node[usecase] (a6) at (4.3,7.1) {Send service enquiry};
+  \node[usecase] (a7) at (4.3,5.8) {Receive \& acknowledge\\notifications};
+  \node[draw,dashed,align=left,font=\scriptsize,text width=4.2cm] at (4.3,2.4)
+     {Every signed-in actor also uses \emph{Log in}, \emph{Receive \& acknowledge notifications}, \emph{Reports} and \emph{Settings}. Their lines are omitted for clarity.};
+  % column B
+  \node[usecase] (b1) at (10.6,13.6) {Manage department-owned\\records (flights, bags, transport)};
+  \node[usecase] (b2) at (10.6,12.3) {Report baggage or\\maintenance issue};
+  \node[usecase] (b3) at (10.6,11.0) {Work on department tasks};
+  \node[usecase] (b4) at (10.6,9.7) {Request sensitive change};
+  \node[usecase] (b5) at (10.6,8.4) {View incident timeline};
+  \node[usecase] (b6) at (10.6,7.1) {Reply to enquiries / send\\passenger updates};
+  \node[usecase] (b7) at (10.6,5.8) {Assign tasks, receive\\overdue escalations};
+  \node[usecase] (b8) at (10.6,4.5) {Urgent cancellation /\\delegated transport approval};
+  \node[usecase] (b9) at (10.6,3.2) {Approve / reject / post-review\\change requests};
+  \node[usecase] (b10) at (10.6,1.9) {Manage users, visitors \& staff};
+  \node[usecase] (b11) at (10.6,0.6) {View audit log \&\\admin overview};
+  \node[usecase] (b12) at (10.6,-0.7) {Create Central Admin /\\Super Admin accounts};
+  % actors
+  \actor{pub}{(0,12.6)}{Public user\\(no login)}
+  \actor{pax}{(0,8.0)}{Passenger}
+  \actor{stf}{(15.6,11.0)}{Department\\Staff}
+  \actor{sup}{(15.6,5.6)}{Department\\Supervisor}
+  \actor{cad}{(15.6,2.0)}{Central\\Admin}
+  \actor{sad}{(15.6,-1.6)}{Super\\Admin}
+  % associations
+  \foreach \u in {a1,a2} \draw (pub) -- (\u.west);
+  \foreach \u in {a1,a3,a4,a5,a6,a7} \draw (pax) -- (\u.west);
+  \foreach \u in {b1,b2,b3,b4,b5,b6} \draw (stf) -- (\u.east);
+  \foreach \u in {b7,b8} \draw (sup) -- (\u.east);
+  \foreach \u in {b9,b10,b11} \draw (cad) -- (\u.east);
+  \draw (sad) -- (b12.east);
+  % generalizations
+  \draw[-{Triangle[open,length=3mm,width=3mm]},thick] (15.6,6.4) -- (15.6,9.45);
+  \draw[-{Triangle[open,length=3mm,width=3mm]},thick] (15.6,-0.85) -- (15.6,0.7);
+  \node[font=\tiny,anchor=west] at (15.75,7.9) {generalization};
+\end{tikzpicture}}
+\caption{Use-Case Diagram}
+\label{fig:usecase}
+\end{figure}
+
+\begin{longtable}{L{3.2cm}L{11.4cm}}
+\caption{Actors and Their Main Use Cases}\label{tab:actors}\\
+\toprule
+\textbf{Actor} & \textbf{Use cases}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Actor} & \textbf{Use cases}\\
+\midrule
+\endhead
+Public user & Views the public flight board (searchable by flight, airline or city), upcoming ground transport (without driver or vehicle number) and published announcements; registers as a passenger.\\
+Passenger & Logs in; registers journeys of one to four connecting flights; sees the journey state (\emph{On track}, \emph{Potential impact}, \emph{Disrupted}) and alerts; sees only own bags; sends service enquiries and receives replies; receives personal notifications (delays, gate changes, cancellations, bag issues, passenger updates).\\
+Flight Operations staff & Creates and updates flights; requests cancellations, large reschedules and deletions (sent for approval); sees bag summaries per flight without passenger names; sees transport, baggage issues and maintenance issues; works on Flight Ops tasks (e.g. ``Assess flight impact of baggage issue'', ``Reassign gate if needed'').\\
+Baggage Handling staff & Manages luggage records; reports baggage issues (optionally for a specific bag) and moves them through Open, Investigating and Resolved; works on Baggage tasks.\\
+Ground Transport staff & Manages cab and shuttle services linked to flights; cancelling a service raises a transport disruption; requests transport deletion (approval needed).\\
+Maintenance staff & Reports equipment or facility faults, optionally at a gate and for a flight; moves issues through Open, In Repair and Resolved.\\
+Passenger Services staff & Replies to and closes passenger enquiries; sends updates to everyone with a journey on a flight (passenger counts only); manages announcements.\\
+Department Supervisor & All staff use cases of the department, plus assigning or reassigning tasks within the department, receiving overdue-task alerts, the Flight Ops urgent path for cancellations and large reschedules, and (Ground Transport) approving transport deletions.\\
+Central Admin & Manages user accounts (except Central/Super Admin creation), visitors and staff records; approves or rejects change requests and post-reviews urgent changes; reads all tasks, incidents, the audit log and the operations overview; manages announcements.\\
+Super Admin & Always allowed by the permission matrix; creates Central Admin and Super Admin accounts; applies sensitive changes directly without a change request.\\
+\bottomrule
+\end{longtable}
+
+\section{Activity Diagram}
+
+The activity diagram in Figure~\ref{fig:activity} shows how one protected request travels through the system: from a user action in the React frontend, through the authentication and authorization middleware and the business-rule checks, to the database, the audit log and the event engine.
+
+\begin{figure}[H]
+\centering
+\resizebox{!}{0.86\textheight}{%
+\begin{tikzpicture}[node distance=0.42cm]
+  \node[circle,fill=black,minimum size=0.35cm] (s) {};
+  \node[act,below=of s] (n1) {User performs an action in a React page};
+  \node[act,below=of n1] (n2) {Axios interceptor attaches\\\ttt{Authorization: Bearer <JWT>}};
+  \node[dec,below=of n2] (d0) {\ttt{validateId}: \ttt{:id} in the\\URL is a valid ObjectId?};
+  \node[dec,below=0.5cm of d0] (d1) {protect: token valid,\\user exists and active?};
+  \node[dec,below=0.5cm of d1] (d2) {authorize: permission\\matrix allows action?};
+  \node[act,below=0.5cm of d2] (n3) {Route checks:\\\ttt{validateFlightRef}, \ttt{checkVersion}};
+  \node[dec,below=of n3] (d3) {Record saved by someone\\else since it was opened?};
+  \node[dec,below=0.5cm of d3] (d4) {Sensitive change? (cancel,\\reschedule $>$60 min, delete,\\role/department change)};
+  \node[act,below=0.5cm of d4] (n5) {Controller keeps allowed fields only\\(\ttt{pickFields}) and saves via Mongoose};
+  \node[act,below=of n5] (n6) {Audit entry with changed fields only};
+  \node[dec,below=of n6] (d5) {Significant operational\\change (delay, gate, issue...)?};
+  \node[act,below=0.5cm of d5] (n8) {JSON response\\\ttt{\{ success, message, data \}}};
+  \node[act,below=of n8] (n9) {React updates the page;\\bell polls unread count every 30 s};
+  \node[circle,draw,thick,minimum size=0.45cm,below=of n9] (e) {};
+  \node[circle,fill=black,minimum size=0.25cm] at (e) {};
+  % side outcomes
+  \coordinate (XR) at (6.4,0); \coordinate (RR) at (9.1,0);
+  \node[act,minimum width=4.4cm,fill=red!8] (x0) at (d0 -| XR) {404 ``\emph{Record} not found''\\(no database query made)};
+  \node[act,minimum width=4.4cm,fill=red!8] (x1) at (d1 -| XR) {401 Authentication required /\\Invalid or expired token /\\Account is deactivated};
+  \node[act,minimum width=4.4cm,fill=red!8] (x2) at (d2 -| XR) {403 Access denied.\\Insufficient permissions.};
+  \node[act,minimum width=4.4cm,fill=orange!12] (x3) at (d3 -| XR) {409 conflict: changes NOT\\saved, newer data returned};
+  \node[act,minimum width=4.4cm,fill=blue!8] (x4) at (d4 -| XR) {Pending ChangeRequest stored,\\approvers notified $\rightarrow$ 202};
+  \node[act,minimum width=4.4cm,fill=green!8] (x5) at (d5 -| XR) {\ttt{emitEvent}: impact rules create\\notifications and tasks};
+  % flows
+  \draw[flow] (s) -- (n1); \draw[flow] (n1) -- (n2); \draw[flow] (n2) -- (d0); \draw[flow] (d0) -- node[lbl,right]{yes / no \ttt{:id}} (d1);
+  \draw[flow] (d1) -- node[lbl,right]{yes} (d2);
+  \draw[flow] (d2) -- node[lbl,right]{yes} (n3);
+  \draw[flow] (n3) -- (d3);
+  \draw[flow] (d3) -- node[lbl,right]{no} (d4);
+  \draw[flow] (d4) -- node[lbl,right]{no} (n5);
+  \draw[flow] (n5) -- (n6); \draw[flow] (n6) -- (d5);
+  \draw[flow] (d5) -- node[lbl,right]{no} (n8);
+  \draw[flow] (n8) -- (n9); \draw[flow] (n9) -- (e);
+  \draw[flow] (d0) -- node[lbl,above]{no} (x0);
+  \draw[flow] (d1) -- node[lbl,above]{no} (x1);
+  \draw[flow] (d2) -- node[lbl,above]{no} (x2);
+  \draw[flow] (d3) -- node[lbl,above]{yes} (x3);
+  \draw[flow] (d4) -- node[lbl,above]{yes} (x4);
+  \draw[flow] (d5) -- node[lbl,above]{yes} (x5);
+  \draw[flow] (x5.south) |- (n8.east);
+  \draw (x1.east) -- (x1.east -| RR);
+  \draw (x2.east) -- (x2.east -| RR);
+  \draw (x3.east) -- (x3.east -| RR);
+  \draw (x4.east) -- (x4.east -| RR);
+  \draw[flow] (x0.east) -- (x0.east -| RR) |- node[lbl,pos=0.75,above]{error / pending message shown} (n9.east);
+\end{tikzpicture}}
+\caption{Activity Diagram of a Protected Request}
+\label{fig:activity}
+\end{figure}
+
+The authentication process begins when the user enters an email and password. The React frontend sends the credentials to \ttt{POST /api/auth/login} through Axios. The backend normalizes the email (lower case, trimmed), looks up the user, verifies the password with bcrypt, refuses deactivated accounts (HTTP 403) and generates a JWT that contains the user id, role and department and expires after one day. The response also contains a safe user object with the complete permission matrix of that user.
+
+The frontend stores the token (\ttt{sams\_token}) and the user (\ttt{sams\_user}) in \ttt{localStorage}. An Axios request interceptor attaches the token to every request, and a response interceptor removes both entries whenever the server answers 401.
+
+For routes that contain a record id (\ttt{/:id}), Express first runs \ttt{validateId}, which is registered with \ttt{router.param("id")} and therefore executes before every other middleware of that route: a malformed id is answered with 404 ``\emph{Record} not found'' before the token is even checked. The backend then runs the \ttt{protect} middleware. It checks that an \ttt{Authorization: Bearer} header is present, verifies the token with \ttt{JWT\_SECRET}, and then \emph{reloads the user from MongoDB}. This is a deliberate change from the prototype: because the user is reloaded, a deactivated account or a changed role takes effect on the very next request, even while an older token is still valid. The \ttt{authorize(resource, action)} middleware then checks the permission matrix using the reloaded user and sets \ttt{req.scope} to \ttt{all} or \ttt{own}; it does not query the database itself.
+
+Route-level checks follow. \ttt{validateFlightRef} ensures that luggage and transport point to an existing flight, and \ttt{checkVersion} compares the \ttt{updatedAt} value that the edit form sends back with the stored value. Authorized requests then reach the controller, which keeps only allowed fields, decides whether the change is routine or sensitive, saves routine changes through the Mongoose model, writes an audit entry and, for significant changes, emits an operational event.
+
+\section{Data Flow Diagram -- Level 0}
+
+The Level 0 DFD (context diagram) in Figure~\ref{fig:dfd0} represents SAMS as one process exchanging information with its external entities. MongoDB Atlas is an internal data store and therefore does not appear at the context level.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+  \node[draw,rounded corners=10pt,thick,fill=gray!8,minimum width=3.6cm,minimum height=7.6cm,align=center,font=\small] (sams) at (0,0) {\textbf{0}\\[2pt]Smart Airport\\Management\\System\\[6pt]\scriptsize (React + Express\\\scriptsize + MongoDB)};
+  \node[ent,minimum width=2.8cm] (pub) at (-8.2,2.4) {Public User};
+  \node[ent,minimum width=2.8cm] (pax) at (-8.2,-2.4) {Passenger};
+  \node[ent,minimum width=2.8cm] (stf) at (8.2,2.4) {Department Staff\\\& Supervisors};
+  \node[ent,minimum width=2.8cm] (adm) at (8.2,-2.4) {Central Admin /\\Super Admin};
+  % public
+  \draw[flow] ([yshift=0.3cm]pub.east) -- node[lbl,above,align=center]{registration details} ([yshift=0.3cm]pub.east -| sams.west);
+  \draw[flow] ([yshift=-0.3cm]pub.east -| sams.west) -- node[lbl,below,align=center]{public flights, transport,\\published announcements} ([yshift=-0.3cm]pub.east);
+  % passenger
+  \draw[flow] ([yshift=0.3cm]pax.east) -- node[lbl,above,align=center]{credentials, journeys,\\enquiries, acknowledgements} ([yshift=0.3cm]pax.east -| sams.west);
+  \draw[flow] ([yshift=-0.3cm]pax.east -| sams.west) -- node[lbl,below,align=center]{JWT, journey state \& alerts,\\own bags, enquiry replies} ([yshift=-0.3cm]pax.east);
+  % staff
+  \draw[flow] ([yshift=0.3cm]stf.west) -- node[lbl,above,align=center]{record updates, issue reports,\\task updates, enquiry replies} ([yshift=0.3cm]stf.west -| sams.east);
+  \draw[flow] ([yshift=-0.3cm]stf.west -| sams.east) -- node[lbl,below,align=center]{department data, notifications,\\tasks, escalations, decisions} ([yshift=-0.3cm]stf.west);
+  % admin
+  \draw[flow] ([yshift=0.3cm]adm.west) -- node[lbl,above,align=center]{users, visitors, staff,\\approvals, reviews} ([yshift=0.3cm]adm.west -| sams.east);
+  \draw[flow] ([yshift=-0.3cm]adm.west -| sams.east) -- node[lbl,below,align=center]{overview, incidents, audit log,\\approval requests, escalations} ([yshift=-0.3cm]adm.west);
+\end{tikzpicture}}
+\caption{Data Flow Diagram Level 0}
+\label{fig:dfd0}
+\end{figure}
+
+The external entities are the Public User (no account), the Passenger, Department Staff and Supervisors of the five departments, and Central/Super Administration.
+
+\section{Data Flow Diagram -- Level 1}
+
+The Level 1 DFD in Figure~\ref{fig:dfd1} decomposes SAMS into its eight main processes and seven groups of data stores.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+  \tikzset{store/.style={draw=none,font=\footnotesize,align=center,minimum width=3.6cm,minimum height=0.9cm,fill=white}}
+  \tikzset{proc/.style={draw,circle,align=center,font=\footnotesize,minimum size=2.35cm,inner sep=1pt,fill=gray!5}}
+  \tikzset{lbl/.style={font=\footnotesize,fill=white,inner sep=1pt}}
+  % processes
+  \node[proc] (p1) at (-4.8,4.6) {\textbf{1.0}\\Authenticate\\\& authorise};
+  \node[proc] (p2) at (0,4.6) {\textbf{2.0}\\Maintain\\operational\\records};
+  \node[proc] (p3) at (4.8,4.6) {\textbf{3.0}\\Public portal\\\& journeys};
+  \node[proc] (p5) at (-4.8,0) {\textbf{5.0}\\Approve\\sensitive\\changes};
+  \node[proc] (p4) at (0,0) {\textbf{4.0}\\Process\\events\\(impact rules)};
+  \node[proc] (p6) at (4.8,0) {\textbf{6.0}\\Escalate\\overdue\\tasks};
+  \node[proc] (p7) at (-1.6,-6.0) {\textbf{7.0}\\Incident\\timeline\\\& audit};
+  \node[proc] (p8) at (3.6,-6.0) {\textbf{8.0}\\Dashboards,\\overview\\\& reports};
+  % stores
+  \node[store] (d1) at (-4.8,7.6) {D1 Users, Departments};
+  \node[store] (d2) at (0,7.6) {D2 Flights, Luggage, Transport,\\Visitors, Staff, Issues};
+  \node[store] (d3) at (5.5,2.3) {D3 Journeys, Announcements,\\Enquiries};
+  \node[store,minimum width=2.6cm] (d6) at (-9.4,0) {D6 Change-\\Requests};
+  \node[store] (d4) at (-2.4,-3.0) {D4 OperationalEvents,\\ImpactRules};
+  \node[store] (d5) at (2.4,-3.0) {D5 Notifications,\\ActionItems};
+  \node[store] (d7) at (-6.6,-6.0) {D7 AuditLogs};
+  \node[font=\scriptsize,align=center] at (-6.6,-6.95) {appended by 2.0, 5.0, 6.0};
+  % entities
+  \node[ent] (usr) at (-10.8,4.6) {Signed-in user\\(all roles)};
+  \node[ent] (pub) at (9.8,4.6) {Public User};
+  \node[ent] (usr2) at (8.4,-6.0) {Signed-in user};
+  % flows
+  \draw[flow] ([yshift=0.25cm]usr.east) -- node[lbl,above]{credentials} ([yshift=0.25cm]usr.east -| p1.west);
+  \draw[flow] ([yshift=-0.25cm]usr.east -| p1.west) -- node[lbl,below]{JWT, permissions} ([yshift=-0.25cm]usr.east);
+  \draw[flow,<->] (p1) -- (d1);
+  \draw[flow] (p1) -- node[lbl,above]{authorised} node[lbl,below]{request} (p2);
+  \draw[flow,<->] (p2) -- (d2);
+  \draw[flow] ([yshift=0.25cm]pub.west) -- node[lbl,above]{board request} ([yshift=0.25cm]pub.west -| p3.east);
+  \draw[flow] ([yshift=-0.25cm]pub.west -| p3.east) -- node[lbl,below]{public fields} ([yshift=-0.25cm]pub.west);
+  \draw[flow] (d2.south east) -- node[lbl,right,pos=0.4]{flights} (p3.north west);
+  \draw[flow,<->] (p3) -- (d3);
+  \draw[flow] (p2) -- node[lbl,right,align=left,pos=0.45]{delay, gate change,\\cancel, issue,\\disruption} (p4);
+  \draw[flow] ([xshift=-0.25cm]p2.south west) -- node[lbl,sloped,above]{sensitive change} ([yshift=0.25cm]p5.north east);
+  \draw[flow] ([yshift=-0.25cm]p5.north east) -- node[lbl,sloped,below]{approved change} ([xshift=0.25cm]p2.south west);
+  \draw[flow,<->] (p5) -- (d6);
+  \draw[flow] (p5) -- node[lbl,above]{decision} node[lbl,below]{events} (p4);
+  \draw[flow] (p6) -- node[lbl,above]{overdue} node[lbl,below]{events} (p4);
+  \draw[flow] (d3.south west) -- node[lbl,sloped,below,pos=0.55]{journey owners} (p4.north east);
+  \draw[flow,<->] (p4) -- (d4);
+  \draw[flow] (p4) -- node[lbl,sloped,above]{alerts, tasks} (d5);
+  \draw[flow,<->] (p6.south) |- node[lbl,pos=0.3,right]{overdue tasks} (d5.east);
+  \draw[flow] (p5) -- node[lbl,left]{audit entries} (d7);
+  \draw[flow] (d4) -- (p7);
+  \draw[flow] (d5) -- (p7);
+  \draw[flow] (d7) -- (p7);
+  \draw[flow] (d5) -- (p8);
+  \draw[flow] (p7) -- node[lbl,above]{timeline} (p8);
+  \draw[flow] (d6.south) |- node[lbl,pos=0.75,below]{pending approvals} ([yshift=-1.7cm]p8.south) -- (p8.south);
+  \draw[flow] (p8) -- node[lbl,above]{views} (usr2);
+  \foreach \d in {d1,d2,d3,d4,d5,d6,d7} \draw[thick] (\d.north east) -- (\d.north west) -- (\d.south west) -- (\d.south east);
+\end{tikzpicture}}
+\caption{Data Flow Diagram Level 1}
+\label{fig:dfd1}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Level 1 Processes}\label{tab:dfd1}
+\begin{tabular}{L{1.1cm}L{3.6cm}L{9.8cm}}
+\toprule
+\textbf{No.} & \textbf{Process} & \textbf{Description}\\
+\midrule
+1.0 & Authenticate \& authorise & Login, registration, \ttt{/me}, JWT verification, user reload, permission matrix check.\\
+2.0 & Maintain operational records & Flights, luggage, transport, visitors, staff, baggage issues, maintenance issues, enquiry replies, passenger updates, users.\\
+3.0 & Public portal \& journeys & Public board (allow-listed fields), passenger journeys and journey status.\\
+4.0 & Process events & Stores operational events and applies impact rules to create notifications and tasks idempotently; retries failed events.\\
+5.0 & Approve sensitive changes & Creates change requests, applies approved changes through the same code path, records rejections and urgent post-reviews.\\
+6.0 & Escalate overdue tasks & Timer-driven check that marks tasks overdue and alerts supervisors and Central Administration.\\
+7.0 & Incident timeline \& audit & Groups events by correlation id and builds the time-ordered timeline from saved records.\\
+8.0 & Dashboards, overview \& reports & Department workspaces, Central Administration overview, database-derived reports.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Software Requirements Specification}
+
+\subsection{Introduction}
+
+This Software Requirements Specification (SRS) defines the functional and non-functional requirements of the Smart Airport Management System. Requirement identifiers follow the group's SRS document (\ttt{SAMS\_SRS.pdf}, Group 5): functional requirements are grouped into features F1 to F9 (FR-1.x to FR-9.x), non-functional requirements are numbered NFR-1 to NFR-16, and test cases are numbered TC-01 to TC-16. The same identifiers are written as comments in the source code next to the code that implements them, which gives direct traceability from requirement to implementation.
+
+\subsection{Overall Description}
+
+SAMS is a web-based airport operations platform. The frontend provides a public portal and a workspace for every role and department. The backend provides a REST API under \ttt{/api}, enforces all access rules, stores data in MongoDB through Mongoose, and runs two background jobs (event recovery every 60 seconds and overdue-task escalation every \ttt{ESCALATION\_CHECK\_SECONDS}, 60 seconds by default).
+
+The MVP covers the three \emph{core} departments (Flight Operations, Baggage Handling, Ground Transport). Maintenance and Passenger Services were added in a later phase (\emph{phased} departments) without changing the overall architecture.
+
+\subsection{User Classes and Characteristics}
+
+\begin{itemize}
+  \item \textbf{Public users} need only read access to non-personal information and no account.
+  \item \textbf{Passengers} use the system occasionally, mostly on a phone; they need simple screens and alerts only about their own trips.
+  \item \textbf{Department staff} use their workspace throughout a shift and need to see immediately what changed and what they must do.
+  \item \textbf{Supervisors} additionally need to assign work and to be told when work is late.
+  \item \textbf{Central and Super Administration} need a cross-department overview, the power to approve high-impact changes, and a reliable audit trail.
+\end{itemize}
+
+\subsection{User Interfaces}
+
+The frontend provides the following screens:
+
+\begin{itemize}
+  \item Public portal (flight board, ground transport, announcements), Login, Passenger registration
+  \item Workspaces: Flight Operations, Baggage Handling, Ground Transport, Maintenance, Passenger Services, Passenger (``My Travel'') and the Central Administration dashboard
+  \item Flights, Luggage, Baggage Issues, Maintenance Issues, Transport, Enquiries, Passenger Updates
+  \item Tasks, Notifications, Incidents and Incident Timeline, Approvals, Audit Log
+  \item My Journeys, Announcements, Visitors, Staff, Users
+  \item Reports and Settings
+\end{itemize}
+
+\subsection{Functional Requirements}
+
+Table~\ref{tab:fr} lists the functional requirements grouped by feature. The descriptions are summarised from the implementation and the requirement comments in the source code; for sub-requirements that the source code does not cite individually (for example FR-1.1, FR-1.4, FR-2.2, FR-2.6, FR-4.6, FR-8.1, FR-9.4 and FR-9.6) the wording should be read together with the original SRS document.
+
+\begin{longtable}{L{1.7cm}L{12.9cm}}
+\caption{Functional Requirements}\label{tab:fr}\\
+\toprule
+\textbf{ID} & \textbf{Requirement}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Requirement}\\
+\midrule
+\endhead
+\multicolumn{2}{l}{\textit{F1 -- Authentication and roles}}\\
+FR-1.1 & The system shall authenticate users with a registered email and password and issue a JWT.\\
+FR-1.2 & Public self-registration shall always create a Passenger account; any role sent by the client is ignored.\\
+FR-1.3 & Central Administration shall create staff, supervisor and administrator accounts.\\
+FR-1.4 & Every staff or supervisor account shall belong to exactly one valid department.\\
+FR-1.5 & After one login, each user shall be taken to the workspace of their role and department.\\
+FR-1.6 & A change of role or department shall take effect on the next request.\\
+FR-1.7 & A deactivated user shall be blocked immediately, even with a valid token.\\
+\midrule
+\multicolumn{2}{l}{\textit{F2 -- Authorization and data scope}}\\
+FR-2.1 & Every request shall be authorized on the server.\\
+FR-2.2 & Read access shall be limited to the data a role needs.\\
+FR-2.3 & A department shall edit only the records it owns; other departments receive read-only summaries.\\
+FR-2.4 & Passengers shall see only their own journeys, bags, enquiries and alerts.\\
+FR-2.5 & Users shall not change their own role, department or active status.\\
+FR-2.6 & Fields not needed by a role (e.g. passenger names for Flight Ops) shall be hidden.\\
+FR-2.7 & All access rules shall be defined in one permission matrix.\\
+\midrule
+\multicolumn{2}{l}{\textit{F3 -- Operational records}}\\
+FR-3.1--3.5 & Authorized departments shall create, read, update and delete flights, luggage, transport, visitors and staff records.\\
+FR-3.6 & Baggage Handling shall report baggage issues for a flight and optionally a specific bag.\\
+FR-3.7 & Cancelling a transport service shall be treated as a transport disruption.\\
+FR-3.8 & Maintenance shall report equipment and gate issues (phased department).\\
+\midrule
+\multicolumn{2}{l}{\textit{F4 -- Public portal and passenger journeys}}\\
+FR-4.1 & The public portal shall show flights, upcoming transport and published announcements without login.\\
+FR-4.2 & Passengers shall register journeys of one to four connecting flights.\\
+FR-4.3 & Passengers shall receive alerts only about flights in their own journeys.\\
+FR-4.4 & A delay shall be reported as a \emph{potential} impact on a connection, never as a missed connection.\\
+FR-4.5 & Public endpoints shall return only allow-listed, non-personal fields.\\
+FR-4.6 & Unpublished announcements shall never be returned publicly.\\
+\midrule
+\multicolumn{2}{l}{\textit{F5 -- Events, notifications and tasks}}\\
+FR-5.1 & Significant changes shall be stored as operational events.\\
+FR-5.2 & Impact rules shall decide which departments and passengers are notified and which tasks are created.\\
+FR-5.3 & Notifications shall be delivered to user, department, role or supervisor inboxes.\\
+FR-5.4 & Acknowledging a notification shall only mark it as seen; it shall not complete a task.\\
+FR-5.5 & A user shall see only their own, their department's and their role's notifications.\\
+FR-5.6 & Follow-up tasks (action items) shall be created with a priority and due time.\\
+FR-5.7 & Event processing shall be idempotent and failed events shall be retried by a recovery job.\\
+FR-5.8 & Supervisors shall assign and reassign tasks within their department.\\
+\midrule
+\multicolumn{2}{l}{\textit{F6 -- Approvals}}\\
+FR-6.1 & Routine valid changes shall apply immediately.\\
+FR-6.2 & Sensitive changes shall become change requests and leave the record unchanged until approved.\\
+FR-6.3 & Rejecting a request shall require a reason.\\
+FR-6.4 & The Flight Operations supervisor may apply an urgent cancellation or reschedule with a reason; Central Administration reviews it afterwards.\\
+FR-6.5 & Nobody shall approve or reject their own request.\\
+FR-6.6 & An approved change shall pass through the same validation, audit and events as a direct change.\\
+\midrule
+\multicolumn{2}{l}{\textit{F7 -- Incident timeline and audit}}\\
+FR-7.1 & Each incident shall have a timeline of all related actions in time order.\\
+FR-7.2 & The audit log shall record who changed what, when, and the before/after values of the changed fields.\\
+FR-7.3 & The audit log shall be append-only and readable only by Central/Super Administration.\\
+FR-7.4 & Acknowledgement, task completion and incident resolution shall be shown as different entry types.\\
+FR-7.5 & The timeline shall be built only from persisted records.\\
+\midrule
+\multicolumn{2}{l}{\textit{F8 -- Overdue escalation}}\\
+FR-8.1 & Every unresolved task past its due time shall be marked overdue.\\
+FR-8.2 & High and Medium priority overdue tasks shall alert the department supervisor.\\
+FR-8.3 & High priority tasks still unresolved 30 minutes after the supervisor alert shall alert Central Administration.\\
+FR-8.4 & Each escalation step shall happen only once and never for a resolved task.\\
+FR-8.5 & The overdue check interval shall be configurable (default one minute).\\
+\midrule
+\multicolumn{2}{l}{\textit{F9 -- Dashboards, reports and settings}}\\
+FR-9.1 & Each department shall have its own workspace.\\
+FR-9.2 & Department workspaces shall show open tasks and new notifications.\\
+FR-9.3 & Central Administration shall see open incidents, pending approvals, overdue tasks and alert acknowledgement status.\\
+FR-9.4 & A settings page shall show the user's role, department and API configuration.\\
+FR-9.5 & Dashboard and report numbers shall be counted from the database.\\
+FR-9.6 & Reports shall show ``No access'' rather than invented values for modules a role cannot read.\\
+\bottomrule
+\end{longtable}
+
+\subsection{Non-Functional Requirements}
+
+\begin{longtable}{L{1.7cm}L{2.6cm}L{10.3cm}}
+\caption{Non-Functional Requirements}\label{tab:nfr}\\
+\toprule
+\textbf{ID} & \textbf{Category} & \textbf{Requirement and implementation}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Category} & \textbf{Requirement and implementation}\\
+\midrule
+\endhead
+NFR-1 & Performance & With 50 concurrent users, 95\% of API requests shall finish within 1 second (measured by \ttt{npm run measure}).\\
+NFR-2 & Performance & The first page load shall complete within 3 seconds (measured in browser DevTools).\\
+NFR-3 & Performance & A qualifying event shall produce its notifications within 5 seconds (measured by \ttt{npm run measure}).\\
+NFR-4 & Usability & Role-specific workspaces, clear status badges, responsive layout for desktop, tablet and phone.\\
+NFR-5 & Consistency & A stale concurrent update shall be refused with a conflict and the newer data kept (\ttt{checkVersion}, HTTP 409).\\
+NFR-6 & Reliability & Events shall be processed idempotently (unique indexes on notification and task keys).\\
+NFR-7 & Reliability & A failure in event processing or audit writing shall not undo the operational change; failed events are retried.\\
+NFR-8 & Security & Passwords hashed with bcrypt; TLS to the database; no stack traces or raw database errors returned to users.\\
+NFR-9 & Security & Server-side authorization on every request; field allow-lists against operator injection.\\
+NFR-10 & Privacy & Minimal personal data in events and timelines; passenger identities hidden from departments that do not need them.\\
+NFR-11 & Security & CORS limited to the frontend origin(s) in \ttt{CLIENT\_ORIGIN}; secrets only in \ttt{.env}, never committed.\\
+NFR-12 & Maintainability & Layered code: routes, middleware, controllers, services, models, configuration.\\
+NFR-13 & Configurability & Departments, permissions, impact rules, approvals and escalation are configuration, not scattered code.\\
+NFR-14 & Accuracy & Reports and dashboards derived from the database; demo values clearly labelled.\\
+NFR-15 & Extensibility & New departments and modules can be added in phases.\\
+NFR-16 & Traceability & Every requirement maps to test cases (Section~\ref{sec:trace}).\\
+\bottomrule
+\end{longtable}
+
+\subsection{Business Rules}
+
+\begin{itemize}
+  \item Every luggage and transport record must reference an existing flight.
+  \item A flight that still has linked luggage or transport records cannot be deleted; it should be marked Cancelled instead.
+  \item A journey has one to four flights; each connecting flight must depart from the previous flight's destination and after the previous flight's departure; the same flight cannot appear twice.
+  \item A layover of less than 45 minutes is flagged as a tight connection.
+  \item A delay never proves a missed connection; passengers are told their connection \emph{may be affected}.
+  \item A baggage issue for a specific bag must use a bag that is on the selected flight.
+  \item Issues and tasks cannot be resolved without a resolution note; resolved tasks cannot be reopened.
+  \item An enquiry cannot be marked Answered without a reply.
+  \item Only one change request per record can be pending at a time.
+  \item Approval decisions are due within 15 minutes; a reschedule is sensitive when departure moves by more than 60 minutes.
+  \item Users are deactivated, never deleted. Audit entries are never edited or deleted.
+\end{itemize}
+
+\subsection{Other Requirements}
+
+The application requires Node.js 20 or newer, a MongoDB Atlas cluster (or any MongoDB reachable over TLS), the npm dependencies listed in Table~\ref{tab:stack}, and a modern web browser. The backend reads its configuration from a \ttt{.env} file (Appendix~\ref{app:deploy}).
+% =========================================================
+% CHAPTER 3
+% =========================================================
+\chapter{Design Phase}
+
+\section{System Architecture}
+
+SAMS follows a three-layer architecture consisting of:
+
+\begin{enumerate}
+    \item Presentation layer -- React single-page application served by Vite.
+    \item Application/API layer -- Express.js REST API with middleware, controllers, services and background timers.
+    \item Data layer -- MongoDB Atlas accessed through Mongoose models over TLS.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[node distance=0.3cm]
+  \tikzset{mod/.style={draw,rounded corners=2pt,fill=white,font=\scriptsize,align=center,minimum height=0.8cm,minimum width=2.7cm}}
+  % presentation
+  \node[mod] (pp) at (0,0) {Public Portal\\\ttt{/public}};
+  \node[mod,right=of pp] (lg) {Login / Register};
+  \node[mod,right=of lg] (ws) {Workspace router\\(7 dashboards)};
+  \node[mod,right=of ws] (mp) {Module pages\\(23 routed paths)};
+  \node[mod,right=of mp] (bell) {Topbar, Notification\\Bell, User Menu};
+  \node[mod,below=0.35cm of lg] (ac) {AuthContext\\\ttt{can(resource,action)}};
+  \node[mod,right=of ac] (gd) {Guard + Allow\\route guards};
+  \node[mod,right=of gd] (api) {\ttt{lib/api.js} (Axios)\\JWT interceptor};
+  \begin{scope}[on background layer]
+    \node[draw,thick,fill=blue!6,rounded corners,fit=(pp)(bell)(ac)(api),inner sep=0.3cm,label={[font=\small\bfseries]above:Presentation layer -- React 18 + Vite + Tailwind CSS}] (L1) {};
+  \end{scope}
+  % application
+  \node[mod] (rt) at (0,-5.4) {Routes\\\ttt{/api/...} (21 routers)};
+  \node[mod,right=of rt] (mw) {Middleware\\protect, authorize,\\validateId, checkVersion,\\validateFlightRef};
+  \node[mod,right=of mw] (ct) {Controllers\\(20)};
+  \node[mod,right=of ct] (sv) {Services\\eventService, auditService,\\applyChanges, changeRequest,\\escalationService};
+  \node[mod,right=of sv] (cf) {Config\\roles, departments,\\permissions, impactRules,\\approvals, escalationRules};
+  \node[mod,below=0.35cm of mw] (tm) {Timers: recovery (60 s),\\escalation (60 s)};
+  \node[mod,right=of tm] (er) {JSON 404 + error\\handler, CORS};
+  \node[mod,right=of er] (ut) {Utils: pickFields,\\userResponse, journeyStatus};
+  \begin{scope}[on background layer]
+    \node[draw,thick,fill=orange!6,rounded corners,fit=(rt)(cf)(tm)(ut),inner sep=0.3cm,label={[font=\small\bfseries]above:Application layer -- Node.js + Express 5 (port 5000)}] (L2) {};
+  \end{scope}
+  % data
+  \node[mod,minimum width=15cm] (db) at (7.5,-11.2) {18 collections: users, departments, flights, luggages, transportations, visitors, staffs, passengerjourneys, announcements,\\baggageissues, maintenanceissues, serviceenquiries, operationalevents, impactrules, notifications, actionitems, changerequests, auditlogs};
+  \begin{scope}[on background layer]
+    \node[draw,thick,fill=green!6,rounded corners,fit=(db),inner sep=0.3cm,label={[font=\small\bfseries]above:Data layer -- MongoDB Atlas via Mongoose 9 (TLS)}] (L3) {};
+  \end{scope}
+  \draw[<->,very thick] (L1.south) -- node[lbl,right,font=\scriptsize]{HTTP JSON, \ttt{Authorization: Bearer <JWT>}, CORS-checked} ([yshift=0.6cm]L2.north);
+  \draw[<->,very thick] (L2.south) -- node[lbl,right,font=\scriptsize]{Mongoose queries over TLS} ([yshift=0.6cm]L3.north);
+\end{tikzpicture}}
+\caption{Three-Layer System Architecture}
+\label{fig:arch}
+\end{figure}
+
+The frontend never talks to the database. All reads and writes pass through the API, which is the single place where authentication, authorization, validation, auditing and event generation happen.
+
+\section{Backend Architecture}
+
+The backend (\ttt{backend original/backend/src}) is organized into configuration, middleware, models, controllers, routes, services, utilities and tools.
+
+\begin{longtable}{L{3.6cm}L{11.2cm}}
+\caption{Backend Folders and Responsibilities}\label{tab:backendfolders}\\
+\toprule
+\textbf{Folder / file} & \textbf{Responsibility}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Folder / file} & \textbf{Responsibility}\\
+\midrule
+\endhead
+\ttt{server.js} & Creates the Express app, configures CORS and JSON parsing, mounts 21 routers, a JSON 404 for unknown \ttt{/api} routes, a last-resort error handler, connects to MongoDB before listening, and starts the recovery and escalation timers.\\
+\ttt{config/} & \ttt{db.js} (TLS connection), \ttt{roles.js} (5 roles, legacy mapping), \ttt{departments.js} (5 departments), \ttt{permissions.js} (the permission matrix and hidden fields), \ttt{impactRules.js} (12 default rules), \ttt{approvals.js} (5 change types), \ttt{escalationRules.js}.\\
+\ttt{middleware/} & \ttt{authMiddleware.js} (\ttt{protect}), \ttt{authorize.js}, \ttt{validateId.js}, \ttt{validateFlightRef.js}, \ttt{checkVersion.js}.\\
+\ttt{models/} & 18 Mongoose schemas (Section~\ref{sec:db}).\\
+\ttt{controllers/} & One controller per resource plus \ttt{incident}, \ttt{auditLog}, \ttt{changeRequest}, \ttt{overview} and \ttt{public}.\\
+\ttt{routes/} & One router per resource; binds middleware and controller functions.\\
+\ttt{services/} & \ttt{eventService} (events, impact rules, notifications, tasks, recovery), \ttt{auditService} (append audit entries, compute changed fields), \ttt{applyChanges} (single write path for flights, transport deletion and role changes), \ttt{changeRequestService} (detect sensitive changes, create requests, urgent path), \ttt{escalationService} (overdue check).\\
+\ttt{utils/} & \ttt{pickFields} (field allow-list), \ttt{userResponse} (safe user object with permission matrix), \ttt{journeyStatus} (journey state and alerts).\\
+\ttt{tools/} & \ttt{testApi.js} (47 automated checks), \ttt{measure.js} (performance).\\
+\ttt{seed.js}, \ttt{migrateRoles.js} & Demo data loader and one-time role migration.\\
+\bottomrule
+\end{longtable}
+
+\subsection*{Middleware Chain}
+
+Every protected route is declared as a chain, for example:
+
+\begin{verbatim}
+router.put("/:id", protect, authorize("flights", "update"),
+           checkVersion(Flight, "flight"), updateFlight);
+router.param("id", validateId("Flight"));
+\end{verbatim}
+
+\begin{table}[H]
+\centering
+\caption{Middleware}\label{tab:middleware}
+\begin{tabular}{L{3.7cm}L{11.1cm}}
+\toprule
+\textbf{Middleware} & \textbf{Behaviour}\\
+\midrule
+\ttt{protect} & Requires \ttt{Authorization: Bearer <token>}; verifies the JWT; reloads the user (without password); rejects missing (``User no longer exists'') or inactive (``Account is deactivated'') users with 401; normalizes legacy roles; sets \ttt{req.user = \{id, name, email, role, department\}}.\\
+\ttt{authorize(r, a)} & Looks up the permission matrix; 403 ``Access denied. Insufficient permissions.'' if not allowed; sets \ttt{req.scope} to \ttt{own} for \ttt{passenger:own} rules, otherwise \ttt{all}.\\
+\ttt{validateId(label)} & Used through \ttt{router.param("id")}; a malformed ObjectId returns 404 ``\emph{label} not found'' instead of a raw ``Cast to ObjectId failed'' error.\\
+\ttt{validateFlightRef} & If the body contains \ttt{flight}, it must be a valid id of an existing flight (400 otherwise).\\
+\ttt{checkVersion(M, label)} & Removes \ttt{updatedAt} from the body; if it was sent and differs from the stored value, answers 409 with \ttt{conflict: true} and the current record.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Frontend Architecture}
+
+The frontend (\ttt{new frontend/src}) is a component-based React application.
+
+\begin{longtable}{L{4.6cm}L{10.2cm}}
+\caption{Frontend Structure}\label{tab:frontfolders}\\
+\toprule
+\textbf{File / folder} & \textbf{Responsibility}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{File / folder} & \textbf{Responsibility}\\
+\midrule
+\endhead
+\ttt{main.jsx} & Mounts \ttt{<App/>} inside \ttt{React.StrictMode} and \ttt{BrowserRouter}.\\
+\ttt{App.jsx} & Route table. \ttt{Guard} shows ``Loading SAMS...'' while the session is restored and redirects unauthenticated users to \ttt{/login} (remembering the requested page). \ttt{Allow} redirects to \ttt{/dashboard} when the user lacks read permission for the page's resource. Unknown paths redirect to \ttt{/dashboard}.\\
+\ttt{context/}\newline\ttt{AuthContext.jsx} & Holds \ttt{user} and \ttt{loading}; restores the session with \ttt{GET /auth/me}; provides \ttt{login}, \ttt{register}, \ttt{logout} and \ttt{can(resource, action)}, which reads the permission matrix returned by the server.\\
+\ttt{lib/api.js} & Axios instance (base URL from \ttt{VITE\_API\_URL}, default \ttt{http://localhost:5000/api}); request interceptor adds the token; response interceptor clears the session on 401; one API object per resource.\\
+\ttt{lib/navItems.js} & 16 navigation items with the permission each needs; \ttt{linkForNotification} decides where a notification click leads.\\
+\ttt{lib/roles.js} & Display labels for roles and departments.\\
+\ttt{components/} & \ttt{Layout}, \ttt{Topbar} (navigation, live IST clock, bell, user menu), \ttt{MobileNav}, \ttt{NotificationBell}, \ttt{UserMenu}, \ttt{ResourcePage} (generic searchable CRUD table with modal form), \ttt{DeptInbox}, \ttt{AdminOverview}, \ttt{SectionCard}, \ttt{StatCard}.\\
+\ttt{pages/} & 25 page components (Table~\ref{tab:routes}).\\
+\ttt{pages/dashboards/} & Six workspaces and \ttt{shared.jsx} (\ttt{useOpsData} hook, \ttt{Badge}, \ttt{KpiGrid}, \ttt{DataTable}, \ttt{AttentionList}, \ttt{WorkspaceHeader}).\\
+\ttt{index.css} & Custom design system (CSS variables, status badges, responsive breakpoints at 1450, 1400, 1250, 1200, 1100, 900 and 560 px) plus Tailwind layers.\\
+\bottomrule
+\end{longtable}
+
+The frontend only \emph{hides} what the server would refuse; it never decides access on its own. Every hidden button or page is still protected by the backend.
+
+\section{Class Diagram}
+
+Figures~\ref{fig:class1} and~\ref{fig:class2} show the Mongoose models with their main fields. Every model also has \ttt{\_id}, \ttt{createdAt} and \ttt{updatedAt} (AuditLog has only \ttt{createdAt}).
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+  \node[cls] (dep) at (-6,4.6) {\textbf{Department}\nodepart{second}code : String (unique, upper)\\name : String\\phase : core / phased\\active : Boolean};
+  \node[cls] (usr) at (-6,0) {\textbf{User}\nodepart{second}name : String\\email : String (unique, lower)\\password : String (bcrypt hash)\\role : 5 roles + legacy roles\\department : dept code / null\\active : Boolean = true};
+  \node[cls] (ann) at (-6,-4.6) {\textbf{Announcement}\nodepart{second}title, body : String\\status : Draft / Published\\author : User\\publishedAt : Date};
+  \node[cls] (pj) at (0,4.6) {\textbf{PassengerJourney}\nodepart{second}passenger : User (indexed)\\title : String\\segments : [\{flight, order\}] (1..4)\\status : Active / Completed / Cancelled};
+  \node[cls] (fl) at (0,0) {\textbf{Flight}\nodepart{second}flightNumber : String (unique)\\airline, origin, destination\\departureTime, arrivalTime : Date\\gate : String\\status : Scheduled / Delayed / Boarding /\\\quad Departed / Arrived / Cancelled};
+  \node[cls] (vis) at (0,-4.6) {\textbf{Visitor}\nodepart{second}visitorName, contactNumber\\purpose, personToVisit\\passId : String (unique)\\passValidFrom, passValidUntil\\status : Registered / Active /\\\quad Expired / Cancelled};
+  \node[cls] (lug) at (6.8,4.6) {\textbf{Luggage}\nodepart{second}luggageTag : String (unique)\\passengerName : String\\flight : Flight (required)\\passenger : User / null\\weight : Number ($\geq 0$)\\status : checked-in / in-transit /\\\quad arrived / claimed / lost\\location : String};
+  \node[cls] (tr) at (6.8,0) {\textbf{Transportation}\nodepart{second}vehicleNumber : String (unique)\\vehicleType : Cab / Shuttle\\driverName, route : String\\flight : Flight (required)\\scheduledTime : Date\\status : Scheduled / In Transit /\\\quad Completed / Cancelled};
+  \node[cls] (st) at (6.8,-4.6) {\textbf{Staff}\nodepart{second}employeeId : String (unique)\\name, department, role\\contactNumber : String\\shift : Morning / Evening / Night\\status : Active / Inactive};
+  \draw[thick] (usr) -- node[lbl,left]{* \quad works in \quad 0..1} (dep);
+  \draw[thick] (ann) -- node[lbl,left]{* \quad author \quad 0..1} (usr);
+  \draw[thick] (pj) -- node[lbl,sloped,above]{* owned by 1} (usr);
+  \draw[thick] (pj) -- node[lbl,right]{segments 1..4} (fl);
+  \draw[thick] (lug) -- node[lbl,sloped,above]{* on 1} (fl);
+  \draw[thick] (tr) -- node[lbl,above]{* for 1} (fl);
+  \draw[thick,dashed] (lug.north) -- ++(0,0.6) -| node[lbl,pos=0.25,above]{* belongs to 0..1 (passenger account)} ($(usr.west)+(-0.7,0)$) -- (usr.west);
+\end{tikzpicture}}
+\caption{Class Diagram -- Operational Entities}
+\label{fig:class1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+  \node[cls] (bi) at (-7.4,5.4) {\textbf{BaggageIssue}\nodepart{second}flight : Flight (required)\\luggage : Luggage / null\\description : String\\severity : Low / Medium / High / Critical\\status : Open / Investigating / Resolved\\reportedBy : User\\resolution, resolvedAt};
+  \node[cls] (mi) at (0,5.4) {\textbf{MaintenanceIssue}\nodepart{second}equipment, location : String\\gate : String / null\\flight : Flight / null\\description, severity\\status : Open / In Repair / Resolved\\reportedBy : User\\resolution, resolvedAt};
+  \node[cls] (se) at (7.4,5.4) {\textbf{ServiceEnquiry}\nodepart{second}passenger : User\\subject ($\leq$120), message ($\leq$2000)\\flight : Flight / null\\status : Open / Answered / Closed\\reply, repliedBy, repliedAt};
+  \node[cls] (ir) at (-7.4,0) {\textbf{ImpactRule}\nodepart{second}key : String (unique)\\eventType : String (indexed)\\conditions : \{minSeverity, requiresGate\}\\recipients : [String]\\notifyPassengers : Boolean\\action : \{department, title,\\\quad dueMinutes, priority\}\\active : Boolean};
+  \node[cls] (ev) at (0,0) {\textbf{OperationalEvent}\nodepart{second}eventType : String (indexed)\\entityType, entityId\\actor : User, department\\payload : Object (no personal data)\\correlationId : String (indexed)\\processed : Boolean (indexed)\\processedAt, processingError};
+  \node[cls] (cr) at (7.4,0) {\textbf{ChangeRequest}\nodepart{second}type, entityType, entityId\\correlationId, summary\\changes, current, baseVersion\\requester, requesterName/Role\\department\\status : Pending / Applied / Rejected /\\\quad Urgent-applied / Post-reviewed\\dueAt, reviewer, reviewerName\\decidedAt, reason, urgentReason\\postReviewedBy/At/Note};
+  \node[cls] (no) at (-7.4,-5.6) {\textbf{Notification}\nodepart{second}event : OperationalEvent\\recipientKey : user: / dept: /\\\quad role: / sup:\\title, message, level\\entityType, entityId\\acknowledgedAt, acknowledgedBy\\unique (event, recipientKey)};
+  \node[cls] (ai) at (0,-5.6) {\textbf{ActionItem}\nodepart{second}event : OperationalEvent, ruleKey\\correlationId, entityType, entityId\\department, assignee : User\\title, details\\priority : Low / Medium / High\\status : Open / In Progress / Resolved\\dueAt, resolution, resolvedAt, resolvedBy\\overdueAt, escalationLevel (0-2), escalatedAt\\unique (event, ruleKey)};
+  \node[cls] (al) at (7.4,-5.6) {\textbf{AuditLog} (append-only)\nodepart{second}actor, actorName, actorRole\\department\\action (indexed)\\entityType, entityId\\correlationId (indexed)\\before, after (changed fields only)\\note ($\leq$300 chars)};
+  \draw[thick,dashed,->] (bi) -- node[lbl,sloped,above]{raises} (ev);
+  \draw[thick,dashed,->] (mi) -- node[lbl,right]{raises} (ev);
+  \draw[thick,dashed,->] (se) -- node[lbl,sloped,above]{raises} (ev);
+  \draw[thick,dashed,->] (cr) -- node[lbl,above]{raises} (ev);
+  \draw[thick] (ir) -- node[lbl,above]{matched by} node[lbl,below]{eventType} (ev);
+  \draw[thick] (ev) -- node[lbl,sloped,above]{1 \quad creates \quad *} (no);
+  \draw[thick] (ev) -- node[lbl,right]{1 \quad creates \quad *} (ai);
+  \draw[thick,dotted] (ev) -- node[lbl,sloped,above]{same correlationId} (al);
+\end{tikzpicture}}
+\caption{Class Diagram -- Coordination Entities}
+\label{fig:class2}
+\end{figure}
+
+\section{Entity Relationships}
+
+Relationships are stored as MongoDB ObjectId references and resolved with Mongoose \ttt{populate}. Incident membership is not a reference but a shared \emph{correlation id} string.
+
+\begin{longtable}{L{3.0cm}L{3.0cm}L{3.5cm}L{5.2cm}}
+\caption{Relationships Between Collections}\label{tab:rel}\\
+\toprule
+\textbf{From} & \textbf{Field} & \textbf{To} & \textbf{Rule}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{From} & \textbf{Field} & \textbf{To} & \textbf{Rule}\\
+\midrule
+\endhead
+Luggage & \ttt{flight} & Flight & Required; must exist (\ttt{validateFlightRef}).\\
+Luggage & \ttt{passenger} & User & Optional; enables ``own bags'' for passengers.\\
+Transportation & \ttt{flight} & Flight & Required; must exist.\\
+PassengerJourney & \ttt{passenger} & User & Always the signed-in passenger, never taken from the body.\\
+PassengerJourney & \ttt{segments.flight} & Flight & 1 to 4 ordered, connecting segments.\\
+BaggageIssue & \ttt{flight}, \ttt{luggage} & Flight, Luggage & Bag must belong to the flight.\\
+MaintenanceIssue & \ttt{flight} & Flight & Optional.\\
+ServiceEnquiry & \ttt{passenger}, \ttt{flight} & User, Flight & Flight optional.\\
+Announcement & \ttt{author} & User & Set from the signed-in user.\\
+Notification & \ttt{event} & OperationalEvent & Unique per (event, recipientKey).\\
+ActionItem & \ttt{event}, \ttt{assignee} & OperationalEvent, User & Unique per (event, ruleKey); assignee in the same department.\\
+ChangeRequest & \ttt{requester}, \ttt{reviewer} & User & Generic \ttt{entityType}/\ttt{entityId} for Flight, Transportation or User.\\
+AuditLog & \ttt{actor} & User & Name kept in \ttt{actorName} even if the user is renamed.\\
+User & \ttt{department} & Department (code) & Enum of the five codes; only for staff and supervisors.\\
+Events, tasks, audit, requests & \ttt{correlationId} & -- & \ttt{BaggageIssue:<id>}, \ttt{MaintenanceIssue:<id>}, \ttt{Flight:<id>}, \ttt{Transportation:<id>} group one incident.\\
+\bottomrule
+\end{longtable}
+
+\section{Sequence Diagram}
+
+Figure~\ref{fig:sequence} shows the most important cross-department scenario: Baggage Handling reports a High-severity issue for a lost bag, and Flight Operations is alerted and receives a task.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+  \tikzset{ll/.style={draw,fill=gray!12,font=\scriptsize,align=center,minimum width=2.2cm,minimum height=0.9cm},
+           msg/.style={->,thick,font=\scriptsize},
+           ret/.style={->,dashed,font=\scriptsize}}
+  \foreach \x/\n/\t in {0/A/Baggage\\staff, 2.8/B/React UI, 5.6/C/Express API\\(protect + authorize), 8.6/D/baggageIssue\\Controller, 11.6/E/eventService, 14.4/F/MongoDB, 17.2/G/Flight Ops\\UI}{
+    \node[ll] (\n) at (\x,0) {\t};
+    \draw[dashed,gray] (\n.south) -- (\x,-15.6);
+  }
+  \newcommand{\m}[5]{\draw[#5] (#1,#3) -- node[above,align=center,fill=white,inner sep=1pt]{#4} (#2,#3);}
+  \m{0}{2.8}{-1.5}{1. Report issue (flight AI 203,\\bag TAG100003, High)}{msg}
+  \m{2.8}{5.6}{-2.5}{2. POST /api/baggage-issues\\+ Bearer JWT}{msg}
+  \draw[msg] (5.6,-3.0) -- ++(0.6,0) -- node[right,align=left,font=\scriptsize,fill=white,inner sep=1pt]{3. verify JWT, reload user,\\check baggageIssues:create} ++(0,-0.6) -- ++(-0.6,0);
+  \m{5.6}{8.6}{-4.4}{4. createIssue()}{msg}
+  \m{8.6}{14.4}{-5.3}{5. validate flight and bag;\\BaggageIssue.create()}{msg}
+  \m{8.6}{14.4}{-6.4}{6. AuditLog ISSUE\_REPORTED}{msg}
+  \m{8.6}{11.6}{-7.4}{7. emitEvent(BAGGAGE\_\\ISSUE\_REPORTED)}{msg}
+  \m{11.6}{14.4}{-8.4}{8. OperationalEvent.create()}{msg}
+  \m{11.6}{14.4}{-9.8}{9. load impact rules; upsert\\notifications (Baggage, Flight Ops,\\bag owner) and 2 tasks}{msg}
+  \m{11.6}{14.4}{-10.9}{10. mark processed}{msg}
+  \draw[ret] (8.6,-11.9) -- node[above,fill=white,inner sep=1pt]{11. 201 ``Baggage issue reported''} (2.8,-11.9);
+  \draw[ret] (2.8,-12.7) -- node[above,fill=white,inner sep=1pt]{12. table refreshed} (0,-12.7);
+  \draw[msg] (17.2,-13.6) -- node[above,fill=white,inner sep=1pt]{13. GET /notifications/unread-count (every 30 s)} (5.6,-13.6);
+  \draw[ret] (5.6,-14.6) -- node[above,fill=white,inner sep=1pt]{14. count + ``Baggage issue on AI 203 (High)'', task due in 30 min} (17.2,-14.6);
+\end{tikzpicture}}
+\caption{Sequence Diagram -- Reporting a Baggage Issue}
+\label{fig:sequence}
+\end{figure}
+
+\section{Database Design}
+\label{sec:db}
+
+MongoDB stores 18 collections, one per Mongoose model. Table~\ref{tab:models} lists every field with its type and constraints.
+
+\begin{longtable}{L{2.9cm}L{3.6cm}L{8.1cm}}
+\caption{Mongoose Models and Fields}\label{tab:models}\\
+\toprule
+\textbf{Model} & \textbf{Field} & \textbf{Type and constraints}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Model} & \textbf{Field} & \textbf{Type and constraints}\\
+\midrule
+\endhead
+User & name & String, required, trimmed\\
+ & email & String, required, unique, lower case, trimmed\\
+ & password & String, required (bcrypt hash, never returned)\\
+ & role & Enum: 5 roles + 5 legacy roles\\
+ & department & Enum of department codes or null (default null)\\
+ & active & Boolean, default true\\
+\midrule
+Department & code / name & String, required; code unique, upper case\\
+ & phase / active & \ttt{core} / \ttt{phased} (default core); Boolean default true\\
+\midrule
+Flight & flightNumber & String, required, unique, trimmed\\
+ & airline, origin, destination & String, required, trimmed\\
+ & departureTime, arrivalTime & Date, required\\
+ & gate & String, default null\\
+ & status & Scheduled (default), Delayed, Boarding, Departed, Arrived, Cancelled\\
+\midrule
+Luggage & luggageTag & String, required, unique\\
+ & passengerName & String, required\\
+ & flight & ObjectId $\rightarrow$ Flight, required\\
+ & passenger & ObjectId $\rightarrow$ User, default null\\
+ & weight & Number, required, min 0\\
+ & status & checked-in (default), in-transit, arrived, claimed, lost\\
+ & location & String, default null\\
+\midrule
+Transportation & vehicleNumber & String, required, unique\\
+ & vehicleType & Cab / Shuttle, required\\
+ & driverName, route & String, required\\
+ & flight & ObjectId $\rightarrow$ Flight, required\\
+ & scheduledTime & Date, required\\
+ & status & Scheduled (default), In Transit, Completed, Cancelled\\
+\midrule
+Visitor & visitorName, contactNumber, purpose, personToVisit & String, required\\
+ & passId & String, required, unique\\
+ & passValidFrom, passValidUntil & Date, required\\
+ & status & Registered (default), Active, Expired, Cancelled\\
+\midrule
+Staff & employeeId & String, required, unique\\
+ & name, department, role, contactNumber & String, required (department and role are free text here)\\
+ & shift & Morning / Evening / Night, required\\
+ & status & Active (default) / Inactive\\
+\midrule
+PassengerJourney & passenger & ObjectId $\rightarrow$ User, required, indexed\\
+ & title & String, default ``''\\
+ & segments & Array of \{flight (required), order ($\geq$1)\}, validated to 1--4 items, no sub-ids\\
+ & status & Active (default), Completed, Cancelled\\
+\midrule
+Announcement & title, body & String, required\\
+ & status & Draft (default) / Published\\
+ & author / publishedAt & ObjectId $\rightarrow$ User / Date (set on first publish, cleared on Draft)\\
+\midrule
+BaggageIssue & flight / luggage & ObjectId $\rightarrow$ Flight (required) / Luggage (optional)\\
+ & description & String, required\\
+ & severity & Low, Medium (default), High, Critical\\
+ & status & Open (default), Investigating, Resolved\\
+ & reportedBy & ObjectId $\rightarrow$ User, required\\
+ & resolution / resolvedAt & String / Date\\
+\midrule
+MaintenanceIssue & equipment, location & String, required\\
+ & gate / flight & String or null / ObjectId $\rightarrow$ Flight or null\\
+ & description, severity & String required; Low, Medium (default), High, Critical\\
+ & status & Open (default), In Repair, Resolved\\
+ & reportedBy, resolution, resolvedAt & User (required), String, Date\\
+\midrule
+ServiceEnquiry & passenger & ObjectId $\rightarrow$ User, required\\
+ & subject / message & String, required, max 120 / max 2000 characters\\
+ & flight & ObjectId $\rightarrow$ Flight or null\\
+ & status & Open (default), Answered, Closed\\
+ & reply, repliedBy, repliedAt & String, User, Date\\
+\midrule
+OperationalEvent & eventType & String, required, indexed\\
+ & entityType, entityId & String, ObjectId, required\\
+ & actor, department & User or null, String or null\\
+ & payload & Object (minimal display fields only)\\
+ & correlationId & String, required, indexed\\
+ & processed, processedAt, processingError & Boolean (indexed, default false), Date, String\\
+\midrule
+ImpactRule & key & String, required, unique\\
+ & eventType & String, required, indexed\\
+ & conditions & \{minSeverity (String or null), requiresGate (Boolean)\}\\
+ & recipients / notifyPassengers & [String] / Boolean\\
+ & action & \{department, title, dueMinutes (default 60), priority\}\\
+ & active & Boolean, default true\\
+\midrule
+Notification & event & ObjectId $\rightarrow$ OperationalEvent, required\\
+ & recipientKey & String, required, indexed\\
+ & title, message & String, required\\
+ & entityType, entityId, level & level: info (default), warn, danger\\
+ & acknowledgedAt, acknowledgedBy & Date, User\\
+ & \emph{index} & unique (event, recipientKey)\\
+\midrule
+ActionItem & event, ruleKey, correlationId & required; correlationId indexed\\
+ & department & String, required, indexed\\
+ & assignee, title, details & User or null, String (required), String\\
+ & priority & Low, Medium (default), High\\
+ & status & Open (default), In Progress, Resolved\\
+ & dueAt, resolution, resolvedAt, resolvedBy & Date, String, Date, User\\
+ & overdueAt, escalationLevel, escalatedAt & Date, Number (0 none, 1 supervisor, 2 Central Admin), Date\\
+ & \emph{index} & unique (event, ruleKey)\\
+\midrule
+ChangeRequest & type, entityType, entityId & required; entityId indexed\\
+ & correlationId, summary & String (indexed), String (required)\\
+ & changes, current, baseVersion & proposed values, values at request time, record version\\
+ & requester, requesterName, requesterRole, department & requester required\\
+ & status & Pending (default), Applied, Rejected, Urgent-applied, Post-reviewed (indexed)\\
+ & dueAt, reviewer, reviewerName, decidedAt, reason & decision fields\\
+ & urgentReason, postReviewedBy, postReviewedAt, postReviewNote & urgent path fields\\
+\midrule
+AuditLog & actor, actorName, actorRole, department & actorName default ``System''\\
+ & action & String, required, indexed\\
+ & entityType, entityId & required\\
+ & correlationId & String, indexed\\
+ & before, after, note & changed fields only; note\\
+ & \emph{timestamps} & createdAt only; every update and delete operation is blocked\\
+\bottomrule
+\end{longtable}
+
+\section{Security Design}
+
+\subsection*{Authentication}
+
+Passwords are hashed with bcryptjs (cost factor 10) at registration, at account creation by an administrator and on password reset. Registration requires name, email and a password of at least 6 characters, and rejects an existing email with 409. Login returns 401 ``Invalid email or password'' for both unknown emails and wrong passwords (so an attacker cannot learn which emails exist) and 403 for deactivated accounts. The JWT payload contains \ttt{id}, \ttt{role} and \ttt{department} and expires after one day.
+
+\subsection*{Protected API Access and the Permission Matrix}
+
+Authorization is enforced on the backend for every request. Table~\ref{tab:perm} is the complete permission matrix from \ttt{config/permissions.js}. Super Admin is always allowed and is therefore not shown.
+
+{\footnotesize
+\begin{longtable}{L{3.0cm}L{2.85cm}L{2.85cm}L{2.85cm}L{2.85cm}}
+\caption{Permission Matrix (Super Admin always allowed)}\label{tab:perm}\\
+\toprule
+\textbf{Resource} & \textbf{Read} & \textbf{Create} & \textbf{Update} & \textbf{Delete}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Resource} & \textbf{Read} & \textbf{Create} & \textbf{Update} & \textbf{Delete}\\
+\midrule
+\endhead
+flights & Passenger, all departments, Central Admin & Flight Ops & Flight Ops & Flight Ops (needs approval)\\
+luggage & Passenger (own), Baggage, Flight Ops (no names), Central Admin & Baggage & Baggage & Baggage\\
+transportation & Passenger, Ground Transport, Flight Ops, Passenger Services, Central Admin & Ground Transport & Ground Transport & Ground Transport (needs approval)\\
+visitors & Central Admin & Central Admin & Central Admin & Central Admin\\
+staff & Central Admin & Central Admin & Central Admin & Central Admin\\
+journeys & Passenger (own), Central Admin & Passenger (own) & Passenger (own) & Passenger (own)\\
+announcements & All departments, Central Admin & Passenger Services, Central Admin & Passenger Services, Central Admin & Passenger Services, Central Admin\\
+baggageIssues & Baggage, Flight Ops, Passenger Services, Central Admin & Baggage & Baggage & --\\
+maintenanceIssues & Maintenance, Flight Ops, Central Admin & Maintenance & Maintenance & --\\
+enquiries & Passenger (own), Passenger Services, Central Admin & Passenger (own) & Passenger Services & --\\
+passengerUpdates & Passenger Services, Central Admin & Passenger Services & -- & --\\
+actionItems & All departments (own dept.), Central Admin & -- (impact rules only) & All departments & --\\
+incidents & All departments (involved only), Central Admin & -- & -- & --\\
+changeRequests & All departments, Central Admin & -- (created by updates) & -- & --\\
+auditLogs & Central Admin & -- & -- & --\\
+overview & Central Admin & -- & -- & --\\
+users & Central Admin & Central Admin & Central Admin & -- (deactivate only)\\
+\bottomrule
+\end{longtable}}
+
+``All departments'' means staff or supervisors of any department (rule \ttt{dept:*}). Notifications are not in the matrix: every signed-in user has an inbox, and the controller limits it to the user's own recipient keys. \ttt{GET /api/departments} requires only a login.
+
+\subsection*{Hidden Fields and Data Minimisation}
+
+The matrix is complemented by a hidden-field table: for luggage, the rule \ttt{dept:FLIGHT\_OPS} must not receive \ttt{passengerName} or \ttt{passenger}. These fields are removed in the query (\ttt{select}) for lists and after the ownership check for single records. Public endpoints use explicit field lists, the public transport list excludes driver names and vehicle numbers, event payloads hold only display fields, the incident timeline groups passenger notifications into a count, and Passenger Services sees only how many passengers travel on a flight.
+
+\subsection*{Defensive Input Handling}
+
+\begin{itemize}
+  \item \textbf{Field allow-list:} \ttt{pickFields(body, allowed)} copies only known fields. It is used by the flight, luggage, transport, visitor and staff controllers. Without it, \ttt{\{"\$set":\{"status":"Cancelled"\}\}} would have cancelled a flight without approval (verified by test SEC-1), and a client could choose \ttt{\_id} or \ttt{createdAt} (SEC-2).
+  \item \textbf{Injection-safe login:} the email is converted with \ttt{String(...)} before querying, so an object such as \ttt{\{"\$gt": ""\}} cannot match every user (SEC-4).
+  \item \textbf{Ownership hidden as 404:} a passenger requesting another passenger's bag, journey or enquiry receives 404, not 403, so the existence of the record is not revealed.
+  \item \textbf{Self-protection:} users cannot change their own role, department or active status; only a Super Admin can manage Super Admin accounts or create Central Admin accounts.
+\end{itemize}
+
+\subsection*{Error Handling, Transport and Secrets}
+
+Unknown \ttt{/api} routes answer JSON 404 ``API route not found''; malformed JSON answers 400 ``Request body is not valid JSON''; an oversized body answers 413; any other unexpected error is logged on the server and answers ``Something went wrong on the server''. Login and registration failures are logged without being returned. CORS accepts only the origins in \ttt{CLIENT\_ORIGIN} (comma-separated; all origins only if it is empty, for local experiments). The database connection always uses TLS; \ttt{DB\_ALLOW\_INVALID\_CERTS=true} exists only for local networks that break certificate checks.
+
+\section{Event-Driven Coordination Design}
+
+An operational event is stored in \ttt{OperationalEvent} and immediately processed by \ttt{processEvent}, which loads the active impact rules for the event type (from the database, or from the defaults if the collection is completely empty), filters them by conditions, and then:
+
+\begin{enumerate}
+  \item upserts one staff notification for every recipient key of the matching rules plus any direct recipients chosen by the code that raised the event;
+  \item if a rule has \ttt{notifyPassengers}, upserts a short personal notification for every affected passenger (the bag owner given in the payload, and owners of \emph{Active} journeys containing the flight);
+  \item upserts one action item per rule that defines a department and title, with \ttt{dueAt = event time + dueMinutes};
+  \item marks the event processed.
+\end{enumerate}
+
+All writes use \ttt{\$setOnInsert} with unique indexes, so processing an event twice creates no duplicates (TC-07). \ttt{emitEvent} never throws: a failure is logged in \ttt{processingError}, the operational change is kept, and \ttt{reprocessPending} retries unprocessed events at start-up and every 60 seconds.
+
+\begin{longtable}{L{4.4cm}L{2.7cm}L{7.5cm}}
+\caption{Operational Event Types}\label{tab:events}\\
+\toprule
+\textbf{Event type} & \textbf{Raised by} & \textbf{When}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Event type} & \textbf{Raised by} & \textbf{When}\\
+\midrule
+\endhead
+\ttt{FLIGHT\_DELAYED} & applyChanges & Flight status changes to Delayed.\\
+\ttt{FLIGHT\_CANCELLED} & applyChanges & Flight status changes to Cancelled.\\
+\ttt{GATE\_CHANGED} & applyChanges & Gate changes on a flight that is not cancelled.\\
+\ttt{TRANSPORT\_DISRUPTED} & transport controller & A transport service changes to Cancelled.\\
+\ttt{BAGGAGE\_ISSUE\_REPORTED} / \ttt{\_RESOLVED} & baggage issue controller & Issue created / first resolved.\\
+\ttt{MAINTENANCE\_ISSUE\_REPORTED} / \ttt{\_RESOLVED} & maintenance controller & Issue created / first resolved.\\
+\ttt{PASSENGER\_UPDATE} & passenger update controller & Passenger Services sends an update for a flight.\\
+\ttt{ENQUIRY\_ANSWERED} & enquiry controller & A new reply is written.\\
+\ttt{CHANGE\_REQUESTED} & change request service & Sensitive change submitted (to approvers).\\
+\ttt{CHANGE\_APPROVED} / \ttt{\_REJECTED} / \ttt{\_POST\_REVIEWED} & change request controller & Decision on a request (to the requester).\\
+\ttt{CHANGE\_URGENT\_APPLIED} & change request service & Urgent path used (to Central Admin).\\
+\ttt{TASK\_OVERDUE} / \ttt{TASK\_ESCALATED} & escalation service & Overdue escalation steps.\\
+\bottomrule
+\end{longtable}
+
+{\footnotesize
+\begin{longtable}{L{3.1cm}L{3.0cm}L{3.4cm}L{1.3cm}L{3.8cm}}
+\caption{Default Impact Rules}\label{tab:impact}\\
+\toprule
+\textbf{Rule key} & \textbf{Event} & \textbf{Notified} & \textbf{Pax} & \textbf{Task (dept, due, priority)}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Rule key} & \textbf{Event} & \textbf{Notified} & \textbf{Pax} & \textbf{Task (dept, due, priority)}\\
+\midrule
+\endhead
+baggage-issue-high & BAGGAGE\_ISSUE\_ REPORTED, severity $\geq$ High & Baggage, Flight Ops & yes & Flight Ops: ``Assess flight impact of baggage issue'', 30 min, High\\
+baggage-issue-investigate & BAGGAGE\_ISSUE\_ REPORTED & Baggage & yes & Baggage: ``Investigate baggage issue'', 120 min, Medium\\
+baggage-issue-resolved & BAGGAGE\_ISSUE\_ RESOLVED & Baggage, Flight Ops & yes & --\\
+flight-delayed & FLIGHT\_DELAYED & Ground Transport, Baggage & yes & Ground Transport: ``Adjust pick-ups for delayed flight'', 30 min, High\\
+gate-changed & GATE\_CHANGED & Baggage, Passenger Services & yes & --\\
+flight-cancelled & FLIGHT\_CANCELLED & Central Admin, Ground Transport, Baggage & yes & Ground Transport: ``Rearrange services for cancelled flight'', 30 min, High\\
+transport-disrupted & TRANSPORT\_ DISRUPTED & Flight Ops, Passenger Services & no & --\\
+maintenance-gate & MAINTENANCE\_ISSUE\_ REPORTED, gate given & Flight Ops, Ground Transport & no & Flight Ops: ``Reassign gate if needed'', 30 min, High\\
+maintenance-repair & MAINTENANCE\_ISSUE\_ REPORTED & Maintenance & no & Maintenance: ``Repair reported equipment'', 240 min, Medium\\
+maintenance-resolved & MAINTENANCE\_ISSUE\_ RESOLVED & Maintenance, Flight Ops & no & --\\
+passenger-update & PASSENGER\_UPDATE & (journey passengers) & yes & --\\
+enquiry-answered & ENQUIRY\_ANSWERED & (enquiry owner) & yes & --\\
+\bottomrule
+\end{longtable}}
+
+The baggage events deliberately set \ttt{flightId} to null so that only the owner of the affected bag is told, not every passenger on the flight. Severity order is Low $<$ Medium $<$ High $<$ Critical.
+
+\subsection*{Notification Recipient Keys}
+
+\begin{table}[H]
+\centering
+\caption{Notification Inboxes}\label{tab:inbox}
+\begin{tabular}{L{3.2cm}L{11.4cm}}
+\toprule
+\textbf{Key} & \textbf{Who reads it}\\
+\midrule
+\ttt{user:<id>} & That user only (passenger alerts, enquiry replies, decisions for a requester).\\
+\ttt{dept:<CODE>} & All staff and supervisors of the department; acknowledgement by one person marks it seen for the department.\\
+\ttt{role:<role>} & All users with that role, e.g. \ttt{role:central\_admin}; Super Admin also reads \ttt{role:central\_admin}.\\
+\ttt{sup:<CODE>} & Only the department's supervisors (overdue alerts, delegated approvals).\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Notification levels are \ttt{info}, \ttt{warn} and \ttt{danger}; baggage and maintenance issues of High or Critical severity use \ttt{danger}. Staff messages contain operational detail (for example ``Gate A3 $\rightarrow$ A4''); passenger messages are short and personal (``Your flight now departs from gate A4.''). Times inside messages are formatted in the Asia/Kolkata time zone.
+
+\section{Approval Workflow Design}
+
+\begin{table}[H]
+\centering
+\caption{Sensitive Change Types}\label{tab:approvals}
+\begin{tabular}{L{3.6cm}L{3.8cm}L{3.8cm}L{3.2cm}}
+\toprule
+\textbf{Type} & \textbf{Trigger} & \textbf{Approvers} & \textbf{Urgent path}\\
+\midrule
+\ttt{FLIGHT\_CANCEL} & Status set to Cancelled & Central Admin & Flight Ops supervisor\\
+\ttt{FLIGHT\_RESCHEDULE} & Departure moved by more than 60 minutes & Central Admin & Flight Ops supervisor\\
+\ttt{FLIGHT\_DELETE} & Delete flight & Central Admin & --\\
+\ttt{TRANSPORT\_DELETE} & Delete transport record & Central Admin or Ground Transport supervisor (delegated) & --\\
+\ttt{USER\_ROLE\_CHANGE} & Role or department changed & Central Admin & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Super Admin can always approve and applies sensitive changes directly. Figure~\ref{fig:crstate} shows the life cycle of a change request.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.3cm]
+  \tikzset{st/.style={draw,rounded corners=8pt,thick,minimum width=2.8cm,minimum height=0.9cm,font=\small,fill=gray!8}}
+  \node[circle,fill=black,minimum size=0.3cm] (s) at (0,0) {};
+  \node[st] (pen) at (4,0) {Pending};
+  \node[st] (app) at (11,1.7) {Applied};
+  \node[st] (rej) at (11,-1.7) {Rejected};
+  \node[st] (urg) at (4,-4.2) {Urgent-applied};
+  \node[st] (rev) at (11,-4.2) {Post-reviewed};
+  \draw[flow] (s) -- node[lbl,above,align=center]{sensitive change\\(staff, supervisor,\\Central Admin)} (pen);
+  \draw[flow] (pen.east) -- node[lbl,sloped,above,align=center]{approve (approver $\neq$ requester,\\record unchanged since request)} (app.west);
+  \draw[flow] (pen.east) -- node[lbl,sloped,below]{reject (reason required)} (rej.west);
+  \draw[flow] (s) |- node[lbl,pos=0.4,left,align=right]{Flight Ops supervisor\\+ urgent reason\\(cancel / reschedule)} (urg.west);
+  \draw[flow] (urg) -- node[lbl,above]{Central Admin post-review} node[lbl,below]{(optional note)} (rev);
+  \draw[flow,dashed] (app.north) to[bend right=40] node[lbl,above]{applying fails $\rightarrow$ back to Pending} (pen.north);
+\end{tikzpicture}
+\caption{State Diagram of a Change Request}
+\label{fig:crstate}
+\end{figure}
+
+Key design decisions:
+
+\begin{itemize}
+  \item \textbf{No self-approval:} the requester can never approve, reject or review their own request (TC-10).
+  \item \textbf{Stale check:} the record's \ttt{updatedAt} at request time is stored as \ttt{baseVersion}; if the record changed or was deleted, approval is refused with 409 and the request should be rejected.
+  \item \textbf{Claim first:} approval first changes the status from Pending to Applied with a conditional update, so two reviewers cannot apply the same request twice; if applying fails, the request returns to Pending.
+  \item \textbf{One write path:} the change is applied by \ttt{applyChanges} with the requester as actor, so validation, audit and events are identical to a direct change (FR-6.6).
+  \item \textbf{One pending request per record:} a second request for the same record answers 409.
+  \item \textbf{Mixed edits:} when an administrator edits a user's name, status or password together with the role, the routine parts are saved immediately and only the role/department change waits (HTTP 202).
+\end{itemize}
+
+\section{Escalation Design}
+
+\begin{table}[H]
+\centering
+\caption{Escalation Rules by Priority}\label{tab:escal}
+\begin{tabular}{L{2cm}L{4cm}L{4.4cm}L{3.6cm}}
+\toprule
+\textbf{Priority} & \textbf{Marked overdue} & \textbf{Supervisor alerted} & \textbf{Central Admin alerted}\\
+\midrule
+High & yes, at \ttt{dueAt} & yes (level 1) & 30 min after level 1 (level 2)\\
+Medium & yes, at \ttt{dueAt} & yes (level 1) & no\\
+Low & yes, at \ttt{dueAt} & no (level 0) & no\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The check runs at server start and every \ttt{ESCALATION\_CHECK\_SECONDS}. Each step is a conditional update (for example ``only if \ttt{overdueAt} is still null and the task is still open''), so it happens once and never for a resolved task. Each step writes an audit entry by ``System (escalation)'' and raises an event whose notification goes to \ttt{sup:<dept>} or \ttt{role:central\_admin}. Ordinary staff do not receive overdue alerts (TC-12).
+
+\section{Concurrency Design}
+
+SAMS uses optimistic concurrency. The edit form sends back the \ttt{updatedAt} value it loaded; \ttt{checkVersion} compares it with the stored value and refuses the save with HTTP 409 and the current record if they differ. The user is told ``This flight was changed by someone else after you opened it. Your changes were NOT saved -- reload and try again.'' Requests without \ttt{updatedAt} (scripts, older clients) are still accepted. The check is applied to flight, luggage and transport updates (TC-15).
+% =========================================================
+% CHAPTER 4
+% =========================================================
+\chapter{Implementation Phase}
+
+\section{Development Phases}
+
+The system was built incrementally on top of the first administrator-centric prototype. Each phase was tested before the next one started, and no phase broke the functionality of an earlier one.
+
+\begin{longtable}{L{2.2cm}L{12.4cm}}
+\caption{Development Phases}\label{tab:phases}\\
+\toprule
+\textbf{Phase} & \textbf{Delivered}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Phase} & \textbf{Delivered}\\
+\midrule
+\endhead
+Prototype & Login, admin dashboard, CRUD for flights, luggage, visitors, staff and transport, prototype roles.\\
+Phases 0--3 & Five roles plus departments, single permission matrix, role migration; data integrity (flight references, delete guard, id validation, field allow-list); public portal; passenger registration and journeys with journey status.\\
+Phase 4 & Event engine: baggage issues, operational events, impact rules, notifications with acknowledgement, action items, recovery job, department workspaces with inbox.\\
+Phase 5 & Incidents and incident timeline built from saved records; append-only audit log and audit page.\\
+Phase 6 & Approval workflow (change requests, urgent path, post-review, delegated approval) and overdue escalation.\\
+Phase 7 & Optimistic concurrency (\ttt{checkVersion}, HTTP 409), Central Administration overview, CORS through \ttt{CLIENT\_ORIGIN}, luggage audit, performance tool \ttt{npm run measure}, database-derived Reports page, project README.\\
+Phase 8 & Maintenance department (maintenance issues; a gate issue alerts Flight Ops and Ground Transport and creates a ``Reassign gate if needed'' task), Passenger Services department (service enquiries, passenger updates with counts only), dashboards for both departments; fix that kept role-change requests (\ttt{User:<id>}) out of the incident list.\\
+\bottomrule
+\end{longtable}
+
+\section{Frontend Implementation}
+
+The frontend is implemented with React 18 and Vite. Table~\ref{tab:routes} lists every route, the page that renders it and the permission required.
+
+{\small
+\begin{longtable}{L{3.2cm}L{3.2cm}L{4.0cm}L{4.4cm}}
+\caption{Frontend Routes}\label{tab:routes}\\
+\toprule
+\textbf{Path} & \textbf{Page} & \textbf{Guard} & \textbf{Purpose}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Path} & \textbf{Page} & \textbf{Guard} & \textbf{Purpose}\\
+\midrule
+\endhead
+\ttt{/public} & PublicPortal & none & Flight board, transport, announcements\\
+\ttt{/login} & Login & none & Sign in\\
+\ttt{/register} & Register & none & Passenger sign-up\\
+\ttt{/} & -- & login & Redirects to \ttt{/dashboard}\\
+\ttt{/dashboard} & Workspace & login & Role/department workspace\\
+\ttt{/flights} & Flights & flights:read & Flight management\\
+\ttt{/luggage} & Luggage & luggage:read & Bags grouped by flight\\
+\ttt{/baggage-issues} & BaggageIssues & baggageIssues:read & Report and resolve bag issues\\
+\ttt{/maintenance} & MaintenanceIssues & maintenanceIssues:read & Equipment and gate issues\\
+\ttt{/transportation} & Transportation & transportation:read & Cab and shuttle services\\
+\ttt{/enquiries} & Enquiries & enquiries:read & Ask (passenger) or reply (Passenger Services)\\
+\ttt{/passenger-}\newline\ttt{updates} & PassengerUpdates & passengerUpdates:read & Message passengers on a flight\\
+\ttt{/tasks} & Tasks & actionItems:read & Department tasks\\
+\ttt{/notifications} & Notifications & login & Full inbox\\
+\ttt{/incidents} & Incidents & incidents:read & Incident list\\
+\ttt{/incidents/:key} & IncidentTimeline & incidents:read & Timeline of one incident\\
+\ttt{/approvals} & Approvals & changeRequests:read & Change requests\\
+\ttt{/audit-logs} & AuditLogs & auditLogs:read & Audit trail\\
+\ttt{/journeys} & MyJourneys & journeys:read & Passenger journeys\\
+\ttt{/announcements} & Announcements & announcements:read & Draft and publish announcements\\
+\ttt{/visitors} & Visitors & visitors:read & Visitor passes\\
+\ttt{/staff} & Staff & staff:read & Staff records\\
+\ttt{/users} & Users & users:read & Accounts, roles, departments\\
+\ttt{/reports} & Reports & login & Live counts\\
+\ttt{/settings} & Settings & login & Role, API, palette\\
+\ttt{*} & -- & -- & Redirects to \ttt{/dashboard}\\
+\bottomrule
+\end{longtable}}
+
+\subsection*{Navigation and Layout}
+
+The desktop top bar shows the SAMS brand, the navigation items the user may see, and a second row with a search field, the current date and time in Indian Standard Time (``GMT+5:30'', updated every second), the notification bell and the user menu. The user menu shows the user's initial, name and ``Role · Department'', and opens links to Notifications, Reports, Audit log (Central/Super Admin only), Settings and Sign out. Reports and Settings are kept in this menu to keep the main bar short. Below 900 px the navigation collapses into a slide-in mobile menu that also contains the user-menu items.
+
+Navigation items appear only when the user has the required permission: Dashboard (everyone), My Journeys (\ttt{journeys:create}, so passengers only), Flights, Luggage, Issues, Maintenance, Transport, Enquiries, Updates, Tasks, Incidents, Approvals, Visitors, Staff, Announcements and Users.
+
+Clicking a notification opens the most useful page: approvals for change requests, tasks for overdue alerts, enquiries for enquiry replies, the incident timeline for staff notifications about issues, flights or transport, and \emph{My Journeys} or the dashboard for passengers.
+
+\subsection*{Generic Resource Page}
+
+\ttt{ResourcePage} is a reusable component used by Flights, Transportation, Visitors, Staff, Users and Announcements. It loads the list, provides client-side search on configured fields, a refresh button, a table with configurable columns and a modal form generated from a field list. Fields can be text, number, date-time, e-mail, password, select (fixed options or options loaded from the API, e.g. a flight picker), or text area, and can be \emph{create-only} or shown conditionally (\ttt{showIf}). Add, Edit and Delete buttons follow the user's permissions. Dates are shown and edited in the user's local time so editing does not shift them, and are sent back as ISO strings. When the server answers 202 (``Sent for approval'') or an urgent change, the message is shown to the user; when it answers 409 with \ttt{conflict}, the conflict message is shown and the list reloads.
+
+\subsection*{Workspaces}
+
+After login, \ttt{Workspace} chooses the dashboard: passengers see \emph{My Travel}; department users see their department's workspace; Central and Super Admin see the airport dashboard with the operations overview.
+
+{\small
+\begin{longtable}{L{3cm}L{4.6cm}L{6.9cm}}
+\caption{Role and Department Workspaces}\label{tab:workspaces}\\
+\toprule
+\textbf{Workspace} & \textbf{KPI tiles} & \textbf{Panels}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Workspace} & \textbf{KPI tiles} & \textbf{Panels}\\
+\midrule
+\endhead
+Flight Operations & Flights today (with schedule size), Delayed, Boarding, Cancelled & Inbox; today's flights with gate, status, bags, lost bags, transport count; ``Needs attention'' (delayed flights, flights with lost bags).\\
+Baggage Handling & Total bags, Checked in, In transit, Lost & Inbox; today's flights with bags, pending and lost counts; lost bags with last-seen location; delayed/cancelled flights that still have pending bags.\\
+Ground Transport & Scheduled, In transit, Completed today, Cancelled & Inbox; upcoming services with live flight status; services whose flight is delayed or cancelled.\\
+Maintenance & Open issues, In repair, Gates affected, Fixed today & Inbox; open issues with severity and status; flights still due to use a gate with an open issue.\\
+Passenger Services & Open enquiries, Passenger journeys, Disrupted flights, Flights with passengers & Inbox; enquiries waiting; delayed or cancelled flights with passengers (shortcut to send an update).\\
+Passenger (My Travel) & -- & Today's flight board; ``My alerts'' from own journeys; ``My bags''.\\
+Central / Super Admin & Flights today, Baggage handled, Active visitors, Transport utilization & Operations overview; live flight schedule; departures by hour (06:00--19:00) bar chart; baggage status pie chart; staff on duty, active visitors and transport services progress cards.\\
+\bottomrule
+\end{longtable}}
+
+\ttt{DeptInbox} on every department workspace shows the department's open tasks (top five, with due time, ``OVERDUE'' marker and assignee) and the five newest unacknowledged notifications. The shared \ttt{useOpsData} hook loads only the modules the user may read, so a missing permission simply results in an empty list rather than an error.
+
+The administrator dashboard uses real database numbers. Only when the database has \emph{no flights} (or no bags) does it show a built-in sample schedule (or sample bag percentages), and those panels are clearly labelled ``Demo data''.
+
+\subsection*{Visual Design and Responsiveness}
+
+The interface uses the Inter font stack and a soft airport palette (\#B4B4B8, \#C7C8CC, \#E3E1D9, \#F2EFE5) with navy text, coloured status badges (blue scheduled, green boarding/arrived/resolved, orange delayed/in progress, red cancelled/lost/overdue, grey other), cards with light shadows and a short fade-in animation. Breakpoints at 1250, 900 and 560 px rearrange grids from four columns to two and one, hide the desktop navigation and the date block, and switch forms to a single column.
+
+\section{Backend Implementation}
+
+The backend is implemented with Node.js and Express 5 and exposes REST endpoints under \ttt{/api}. \ttt{GET /} returns ``Smart Airport System API is running''. The server starts listening only after MongoDB has connected; if the connection fails, the process exits with an error.
+
+\begin{table}[H]
+\centering
+\caption{Backend API Modules}\label{tab:apimodules}
+\begin{tabular}{L{5.4cm}L{9.2cm}}
+\toprule
+\textbf{Module} & \textbf{API base path}\\
+\midrule
+Authentication & \ttt{/api/auth}\\
+Flights, Luggage, Visitors, Staff, Transport & \ttt{/api/flights}, \ttt{/api/luggage}, \ttt{/api/visitors}, \ttt{/api/staff}, \ttt{/api/transportation}\\
+Administration & \ttt{/api/admin/users}, \ttt{/api/admin/overview}, \ttt{/api/departments}\\
+Public portal & \ttt{/api/public}\\
+Passenger journeys & \ttt{/api/passenger/journeys}\\
+Announcements & \ttt{/api/announcements}\\
+Coordination & \ttt{/api/baggage-issues}, \ttt{/api/notifications}, \ttt{/api/action-items}\\
+Incidents and audit & \ttt{/api/incidents}, \ttt{/api/audit-logs}\\
+Approvals & \ttt{/api/change-requests}\\
+Maintenance and Passenger Services & \ttt{/api/maintenance-issues}, \ttt{/api/enquiries}, \ttt{/api/passenger-updates}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Every response has the form \ttt{\{ success, message?, data?, count? \}}. The complete endpoint list is in Appendix~\ref{app:api}.
+
+\section{Authentication Implementation}
+
+The authentication flow consists of the following steps:
+
+\begin{enumerate}
+    \item The user enters an email and password (the password field has a show/hide toggle).
+    \item \ttt{AuthContext.login} sends them to \ttt{POST /api/auth/login}.
+    \item The backend normalizes the email and retrieves the user.
+    \item The password is verified with bcryptjs; deactivated users are refused with 403.
+    \item A JWT (\ttt{id}, \ttt{role}, \ttt{department}; 1 day) and the safe user object with its permission matrix are returned.
+    \item The frontend stores \ttt{sams\_token} and \ttt{sams\_user} in \ttt{localStorage} and navigates to the page originally requested, or \ttt{/dashboard}.
+    \item Axios attaches the token to every later request.
+    \item \ttt{protect} verifies the token and reloads the user for every protected request.
+    \item When the app is reopened, \ttt{GET /api/auth/me} restores the session and refreshes the permission matrix; if it fails, the stored session is cleared.
+    \item Sign out removes both entries and returns to the login page; any 401 from the API also clears them.
+\end{enumerate}
+
+Registration (\ttt{/register}) checks on the client that the password has at least 6 characters and that both password fields match, then calls \ttt{POST /api/auth/register}, stores the session and opens \emph{My Journeys}.
+
+\section{Flight Management}
+
+Flight records contain flight number, airline, origin, destination, departure time, arrival time, gate and status. The Flights page is a \ttt{ResourcePage} sorted by departure time, with search by number, airline, origin, destination and status. In the form, airline (IndiGo, Air India, SpiceJet, Emirates), origin (DEL, BOM, BLR, CCU), destination (HYD, DEL, BOM, BLR) and gate (A1, A3, B1, B6, C4) are chosen from fixed lists, and the status from the six flight states. Users who can edit flights see the hint ``Cancelling, moving departure by more than 60 min, or deleting needs Central Admin approval.''
+
+When a flight is updated, the controller keeps only flight fields and compares them with the stored flight. A routine change is applied immediately through \ttt{applyFlightUpdate}, which writes an audit entry of the changed fields and raises \ttt{FLIGHT\_DELAYED}, \ttt{FLIGHT\_CANCELLED} or \ttt{GATE\_CHANGED}. A cancellation or a departure move of more than 60 minutes creates a change request and answers 202. For the Flight Ops supervisor, the form shows an extra field ``Urgent reason'' when the status is set to Cancelled; filling it applies the change at once (``Urgent change applied. Central Administration will review it.''). Ordinary staff who send an urgent reason receive 403. Deleting a flight first checks for linked luggage and transport records (409 ``Cannot delete: \emph{n} luggage and \emph{m} transport record(s) are linked to this flight. Mark it Cancelled instead.'') and otherwise creates a \ttt{FLIGHT\_DELETE} request. Creating a flight writes a \ttt{FLIGHT\_CREATED} audit entry.
+
+\section{Luggage Management}
+
+The Luggage page groups bags by flight. Each flight row shows airline, date, origin, destination, number of distinct passengers, total bags and a summary status (``No Luggage'', ``\emph{n} Missing'', ``\emph{n} Pending'' or ``All Delivered''). Clicking a row opens a details window with four counters (passengers, bags, pending, missing), a search over passenger name, tag, status and location, and the list of bags with weight and location. Baggage staff can add a bag directly for that flight, edit or delete bags. The form checks passenger name, flight, tag and a non-negative weight before sending.
+
+On the server, luggage must reference an existing flight; passengers (scope \emph{own}) receive only bags linked to their account and get 404 for other bags; Flight Operations receives bags without \ttt{passengerName} and \ttt{passenger}, and the page then shows ``--'' for the passenger count. Create, update and delete are audited (\ttt{LUGGAGE\_CREATED}, \ttt{LUGGAGE\_UPDATED}, \ttt{LUGGAGE\_DELETED}).
+
+\section{Baggage Issues}
+
+Baggage staff report an issue by choosing a flight, optionally a bag on that flight (the bag list is filtered by the selected flight), a severity (Low, Medium, High, Critical; the form notes that High and Critical also alert Flight Operations) and a description. The issue is stored, audited (\ttt{ISSUE\_REPORTED}) and raises \ttt{BAGGAGE\_ISSUE\_REPORTED}. Issues move from Open to Investigating (``Investigate'' button) and to Resolved (``Resolve'' with a required note), which raises \ttt{BAGGAGE\_ISSUE\_RESOLVED} and notifies the bag owner. The list shows open issues by default, with a toggle to include resolved ones.
+
+\section{Ground Transport}
+
+Transport records contain vehicle number, type (Cab or Shuttle), driver, route, linked flight (chosen from a flight picker showing ``number -- origin $\rightarrow$ destination''), scheduled time and status. Changing a service to Cancelled raises \ttt{TRANSPORT\_DISRUPTED}, which alerts Flight Operations and Passenger Services. Deleting a service creates a \ttt{TRANSPORT\_DELETE} request that the Ground Transport supervisor or Central Admin can approve. All changes are audited.
+
+\section{Maintenance}
+
+Maintenance staff report equipment problems with equipment name, location, optional affected flight (choosing a flight fills in its gate), optional gate, severity and description. If a gate is given, the \ttt{maintenance-gate} rule alerts Flight Operations and Ground Transport and gives Flight Operations a High-priority ``Reassign gate if needed'' task due in 30 minutes; every issue also gives Maintenance a ``Repair reported equipment'' task due in 4 hours. Issues move through Open, In Repair (``Start repair'') and Resolved (note required). Every row has a link to its incident timeline. Flight Operations can read maintenance issues but cannot change them.
+
+\section{Passenger Services}
+
+\subsection*{Service Enquiries}
+
+A passenger opens \emph{Help \& Enquiries}, enters a subject (up to 120 characters), a question (up to 2000 characters) and optionally one of the flights from their own journeys. Passenger Services sees open enquiries by default with the passenger's name and email, and replies in a window that shows the original question. A new reply sets the status to Answered, records who replied and when, writes an \ttt{ENQUIRY\_ANSWERED} audit entry and raises an event whose notification goes only to that passenger. Answered enquiries can be closed. Passengers see only their own enquiries (another passenger receives an empty list).
+
+\subsection*{Passenger Updates}
+
+The Passenger Updates page lists every flight with the number of passengers who have an \emph{Active} journey on it, but never their identities. Passenger Services chooses a flight, a title (up to 120 characters) and a message (up to 500 characters); the update is sent as a \ttt{PASSENGER\_UPDATE} event to exactly those passengers. The response states how many passengers received it (or ``Saved -- no passengers have a journey on this flight yet''), and the history table shows when each update was sent, by whom, how many passengers received it and how many have seen it.
+
+\section{Public Portal and Passenger Journeys}
+
+The public portal needs no login. It shows published announcements as a strip, a searchable flight board (flight, airline, from, to, date, departure, arrival, gate and status, with ``Scheduled'' shown as ``On Time'') and upcoming ground transport (time, type, route, flight, status). It refreshes every minute, shows an error only if all three requests fail, and offers \emph{Sign in} and \emph{Passenger sign up} (or \emph{Go to my account} for a signed-in user).
+
+In \emph{My Journeys}, a passenger adds a journey with an optional name and one flight; up to three connecting flights can be added, and each connecting list offers only flights that depart from the previous destination after the previous departure. The server repeats all checks. For every journey the server computes:
+
+\begin{itemize}
+  \item \textbf{Disrupted} if any flight is cancelled (``Please contact the airline or service desk for rebooking options.'');
+  \item \textbf{Potential impact} if any flight is delayed (``Your connection to \emph{X} may be affected -- we will update you when this is confirmed.'');
+  \item an information alert for a layover shorter than 45 minutes (``Tight connection'');
+  \item otherwise \textbf{On track}.
+\end{itemize}
+
+Each segment card shows flight number, route, date and times, gate and live status. Passengers can remove journeys; deleting another passenger's journey returns 404.
+
+\section{Announcements}
+
+Passenger Services and Central Admin create announcements with title, message and status (Draft by default). Publishing sets \ttt{publishedAt} the first time; returning to Draft clears it. The table shows status, publication time and author. Only published announcements are returned by \ttt{/api/public/announcements} (TC-14).
+
+\section{Visitor and Staff Management}
+
+Central Administration registers visitor passes (visitor name, contact number, purpose, person to visit, pass id, valid from, valid until, status Registered, Active, Expired or Cancelled) and staff records (employee id, name, department, role, contact number, shift Morning, Evening or Night, status Active or Inactive). Both pages are searchable, both are newest-first, and every create, update and delete is audited (\ttt{VISITOR\_*}, \ttt{STAFF\_*}). Staff records are HR-style records and are separate from user accounts.
+
+\section{User Administration}
+
+The Users page lists all accounts (newest first) with role, department and an Active/Inactive badge. Creating an account requires name, email, a password of at least 6 characters and a role; the department field appears only for staff and supervisor roles. The role list hides \emph{Super Admin} for anyone who is not a Super Admin. The server additionally refuses: creating a Central Admin unless the actor is a Super Admin; touching Super Admin accounts unless the actor is a Super Admin; changing one's own role, department or active status; and invalid role/department combinations. Role and department changes made by a Central Admin become \ttt{USER\_ROLE\_CHANGE} requests, while name, status and password resets are saved immediately and audited (password resets are recorded as ``Password reset'' without the value). Users are never deleted.
+
+\section{Notifications and Tasks}
+
+The bell in the top bar shows the number of unacknowledged notifications (``99+'' above 99), refreshed every 30 seconds. Opening it lists the eight newest unacknowledged notifications with relative times (``just now'', ``5 min ago'', ``2 h ago''); each can be acknowledged with a tick or clicked to open the related page. The Notifications page shows up to 100 notifications, can filter to new ones only, marks department notifications, and shows who acknowledged each one. The page reminds users that acknowledging means ``seen'' and does not complete a task (TC-08).
+
+The Tasks page shows the department's open tasks (or all tasks with ``Show resolved too''), sorted with overdue tasks first and then by due time. Each task shows its details, priority, due time, an ``Overdue'' badge, the escalation state (``Supervisor alerted'' or ``Escalated to Central Admin''), status and assignee. Staff can \emph{Start} (In Progress) and \emph{Resolve} (note required); supervisors can assign or unassign tasks to active members of their department; Central Admin sees all departments read-only. Resolved tasks cannot be reopened, and every assignment and status change is audited (\ttt{TASK\_ASSIGNED}, \ttt{TASK\_STATUS\_CHANGED}, \ttt{TASK\_RESOLVED}).
+
+\section{Incidents and Incident Timeline}
+
+An incident is the set of events with the same correlation id. Only keys of the form \ttt{BaggageIssue:}, \ttt{MaintenanceIssue:}, \ttt{Flight:} or \ttt{Transportation:} followed by a 24-character id are incidents, so role-change requests and enquiries do not appear. For each incident the list shows a title, severity, latest event, number of events, involved departments, tasks done (e.g. ``1/2 done''), unseen staff alerts, last update and status. The status is the issue's own status for baggage and maintenance incidents; otherwise Open while tasks are open and Closed when none are. Department users see only incidents their department is involved in; others receive 404. For speed, the list is built from the latest 1000 events.
+
+The timeline (\ttt{/incidents/:key}) is built only from saved records: events, notifications and their acknowledgements, tasks and audit entries. It contains twelve kinds of entries, each with its own icon and colour -- Reported, Approval requested, Decision, Change, Event, Notified, Task created, Escalation, Acknowledged, Task update, Task completed and Incident resolved -- and entries with the same time are ordered in that logical sequence. Passenger notifications are grouped (``3 passengers notified, 1 acknowledged'') so no personal data appears. Acknowledgements are labelled ``Seen only -- this does not complete a task.'' The header shows the issue facts (flight, bag or equipment, gate, severity, reporter), tasks done, unseen staff alerts and what happened.
+
+\section{Approvals Page}
+
+The Approvals page shows waiting requests (Pending and Urgent-applied) or all requests. Each row shows the request time, requester and department, summary, type, the proposed changes as ``field: old $\rightarrow$ new'' (or ``Record will be deleted''), the urgent reason, a link to the incident timeline for flight and transport requests, the status, ``Decide by'' time or ``Decision overdue'', the reviewer and the rejection reason or post-review note. Approve asks for confirmation; Reject requires a reason; Mark reviewed accepts an optional note. Buttons appear only when the server marks the request as decidable by this user (\ttt{canDecide}, \ttt{canReview}); a requester sees ``Waiting for approver''. Department users see their department's requests, their own and those they may decide.
+
+\section{Audit Log}
+
+The Audit Log page (Central and Super Admin) lists the 300 latest entries with time (to the second), actor name and role, action, record type, a link to the timeline where applicable, and the changed fields as ``old $\rightarrow$ new'' plus the note. It can be filtered by action (the filter remembers every action seen) and searched by name, action and values. There is no edit or delete endpoint, and the model blocks every update and delete operation; only the seed reset script clears the collection directly.
+
+\section{Administrator Dashboard and Operations Overview}
+
+For Central and Super Admin the dashboard begins with the \emph{Operations overview}, refreshed every minute and counted from the database (FR-9.3, FR-9.5): open incidents (and total), pending approvals (with overdue and urgent-to-review counts), overdue tasks (with open and escalated-to-admin counts) and the acknowledgement rate of staff alerts. Below are open and overdue tasks per department and the five latest open incidents; each tile and incident opens the related page.
+
+\section{Reports}
+
+The Reports page (``Reports \& Analytics'') shows live counts: flights, baggage records, visitors, active staff and transport services, followed by an \emph{Operational health} list (delayed flights, cancelled flights, lost bags, open baggage issues, cancelled transport, open maintenance issues, open enquiries, overdue tasks) and the list of modules in this build. A module the role cannot read shows ``No access'' instead of a number.
+
+\section{Settings}
+
+The Settings page shows the user's role and department, the API URL in use (from \ttt{VITE\_API\_URL}), and the colour palette, with a note that JWT authentication and role-based access are enforced by the backend.
+
+\section{Demo Data and Migration}
+
+\ttt{npm run seed} adds missing demo records without deleting anything; \ttt{npm run seed:reset} first clears all 18 collections. The seed creates five departments, thirteen users (password \ttt{Sams@123}), six flights, seven bags, three transport services, five staff records, two visitors, three announcements (two published, one draft), the 12 impact rules, a journey, a High-severity lost-bag issue whose Flight Ops task is already 5 minutes overdue (so escalation can be demonstrated within a minute), a pending cancellation of 6E 2041, a jet-bridge fault at gate B6 and a wheelchair-assistance enquiry. Details are in Appendix~\ref{app:demo}. \ttt{npm run migrate:roles} creates missing departments, converts prototype roles and marks old accounts active; it is safe to run more than once.
+% =========================================================
+% CHAPTER 5
+% =========================================================
+\chapter{Results and Evaluation}
+
+\section{Testing Methodology}
+
+Testing combined four methods:
+
+\begin{itemize}
+    \item \textbf{Automated API test} (\ttt{npm run test:api}, file \ttt{src/tools/testApi.js}). It logs in as ten demo users and calls the running backend over HTTP exactly as the frontend does, then connects to MongoDB directly for the two checks that need database access (TC-07 and TC-13b). It first verifies that the demo data is fresh (AI 203 Boarding at gate A3 and a pending cancellation of 6E 2041) and stops with a clear message otherwise. The exit code is 0 only if every check passes.
+    \item \textbf{Performance measurement} (\ttt{npm run measure}) for NFR-1 and NFR-3, and browser DevTools for NFR-2.
+    \item \textbf{Manual end-to-end checks} of every screen for every demo role in the browser.
+    \item \textbf{Code review} of the security fixes (field allow-list, id validation, error handling).
+\end{itemize}
+
+The procedure is: \ttt{npm run seed:reset} (fresh data), start the backend with \ttt{npm run dev}, run \ttt{npm run test:api} in a second terminal (about one minute, because TC-12 waits for the escalation timer, polling up to 15 times every 5 seconds), then \ttt{npm run seed:reset} again for a clean demo.
+
+\section{SRS Test Cases}
+
+\begin{longtable}{L{1.3cm}L{3.9cm}L{3.5cm}L{4.4cm}L{1.1cm}}
+\caption{SRS Test Cases (verified by \ttt{npm run test:api} on 3 Nov 2026)}\label{tab:tc}\\
+\toprule
+\textbf{ID} & \textbf{Scenario} & \textbf{Expected result} & \textbf{How it is tested} & \textbf{Res.}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Scenario} & \textbf{Expected result} & \textbf{How it is tested} & \textbf{Res.}\\
+\midrule
+\endhead
+TC-01 & Public user creates or updates a flight & 401, no change & \ttt{POST /flights} and \ttt{PUT /flights/:id} without token & Pass\\
+TC-02 & Registration sends \ttt{role: central\_admin} & Passenger account & \ttt{POST /auth/register} with that role & Pass\\
+TC-03 & Staff login & Own department workspace & \ttt{GET /auth/me} as baggage@ returns staff, BAGGAGE & Pass\\
+TC-04 & Baggage staff change a flight gate & 403, gate unchanged & \ttt{PUT /flights/:id} as baggage@, gate still A3 & Pass\\
+TC-05 & Passenger requests another passenger's bag & Nothing returned & \ttt{GET /luggage/:id} as a new passenger $\rightarrow$ 404 & Pass\\
+TC-06 & Baggage issue reported & Issue and event saved & Issue created (201) and appears in \ttt{/incidents} & Pass\\
+TC-07 & Same event processed twice & No duplicates & Every event re-processed; notification and task counts unchanged & Pass\\
+TC-08 & Notification acknowledged & Task still open & Flight Ops acknowledges; task remains Open & Pass\\
+TC-09 & Flight cancellation submitted & Flight unchanged while pending & 6E 517 cancel $\rightarrow$ 202, status still Scheduled & Pass\\
+TC-10 & Requester approves own request & 403 & Flight Ops approves own request & Pass\\
+TC-11 & Incident timeline opened & Actions in order with actor and time & At least 3 entries, in time order & Pass\\
+TC-12 & High task passes due time & Overdue, supervisor notified & Seeded overdue task alerts Flight Ops supervisor, not staff & Pass\\
+TC-13 & Escalated task resolved & No further escalation & Supervisor resolves; check run 31 min later leaves level unchanged & Pass\\
+TC-14 & Unpublished announcement requested publicly & Not returned & Draft ids absent from \ttt{/public/announcements} & Pass\\
+TC-15 & Stale concurrent update & Conflict, newer data kept & Two saves with the same \ttt{updatedAt}: 200 then 409, gate A4 kept & Pass\\
+TC-16 & Passenger with a journey on a delayed flight & Only that passenger alerted & AI 203 set to Delayed; passenger@ alerted, other passenger not & Pass\\
+\bottomrule
+\end{longtable}
+
+\section{Additional Automated Checks}
+
+{\small
+\begin{longtable}{L{2.2cm}L{12.4cm}}
+\caption{Additional Checks in the Automated Test}\label{tab:extra}\\
+\toprule
+\textbf{Check} & \textbf{What is verified}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Check} & \textbf{What is verified}\\
+\midrule
+\endhead
+FIELDS & Flight Ops receives bags without passenger names.\\
+TC-06b & A High baggage issue creates a Flight Ops task.\\
+REJECT & Rejecting without a reason is refused (400).\\
+APPROVE & Central Admin approval applies the cancellation.\\
+URGENT1 & Ordinary staff cannot use the urgent path (403).\\
+URGENT2 & The Flight Ops supervisor's urgent cancellation applies immediately.\\
+URGENT3 & Central Admin post-reviews the urgent change.\\
+DELEGATE & The Ground Transport supervisor approves a transport deletion.\\
+TC-11b & An uninvolved department cannot open the timeline (403/404).\\
+AUDIT & The audit log is Central Admin only (403 for Flight Ops).\\
+PUBLIC & Public transport hides driver name and vehicle number.\\
+ROLE1 & A role change by Central Admin waits for approval (202).\\
+ROLE2 & Central Admin cannot create another Central Admin (403).\\
+ROLE3 & An administrator cannot deactivate themself (403).\\
+DEACT & A deactivated user is blocked immediately (401 on \ttt{/auth/me}).\\
+P8-MNT & A gate maintenance issue gives Flight Ops a ``Reassign gate'' task.\\
+P8-ENQ & A Passenger Services reply notifies the passenger.\\
+P8-ENQ2 & Another passenger cannot see the enquiry.\\
+SEC-1 & A hidden \ttt{\$set} cannot cancel a flight without approval.\\
+SEC-2 & A client cannot choose \ttt{\_id} or \ttt{createdAt}.\\
+SEC-3 & A hidden \ttt{\$set} is ignored on luggage.\\
+SEC-4 & Login rejects an injected email object.\\
+ID-404 (5) & A malformed id on flights, luggage, transportation, visitors and staff returns 404 without ``Cast to'' text.\\
+ERR-1 & Broken JSON returns a short JSON 400 error.\\
+ERR-2 & An unknown route returns JSON 404.\\
+AUDIT-V & Visitor create and update appear in the audit log.\\
+TC-13b & A resolved task is not escalated further.\\
+\bottomrule
+\end{longtable}}
+
+In total the automated test contains 47 checks (16 SRS test cases and 31 additional checks). According to the project README, the run on 3 November 2026 passed \textbf{47 of 47}.
+
+\section{Performance Evaluation}
+
+\ttt{npm run measure} logs in as the administrator and sends 50 concurrent requests in 4 rounds (200 requests) to each of \ttt{GET /public/flights}, \ttt{GET /flights} and \ttt{GET /incidents}, reporting the p95 and median response time and the number of failures. It then reports a Low-severity baggage issue (``Performance check (NFR-3)'') and polls the Baggage Handling notifications every 100 ms for up to 10 seconds to measure the time until the notification exists. Because it creates real data, \ttt{npm run seed:reset} should be run afterwards.
+
+\begin{table}[H]
+\centering
+\caption{Performance Targets and Measurements}\label{tab:perf}
+\begin{tabular}{L{6.2cm}L{3.2cm}L{4.6cm}}
+\toprule
+\textbf{Check} & \textbf{Target} & \textbf{Measured}\\
+\midrule
+API p95 with 50 users -- \ttt{/public/flights} (NFR-1) & $\leq$ 1000 ms & 257 ms -- Pass\\
+API p95 with 50 users -- \ttt{/flights} (NFR-1) & $\leq$ 1000 ms & 193 ms -- Pass\\
+API p95 with 50 users -- \ttt{/incidents} (NFR-1) & $\leq$ 1000 ms & 866 ms -- Pass\\
+First page load (NFR-2) & $\leq$ 3 s & checked in browser DevTools\\
+Event $\rightarrow$ notification (NFR-3) & $\leq$ 5 s & 42 ms -- Pass\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All measured values are within their targets. The heaviest endpoint is \ttt{GET /incidents} (866 ms at p95), because it groups up to 1000 events and loads their notifications, tasks and issues for every request; it is still below the 1-second limit. The values depend on the network distance to the MongoDB Atlas cluster, so a different network will give somewhat different numbers.
+
+\section{Results}
+
+The implemented system successfully:
+
+\begin{itemize}
+  \item gives every role and department its own workspace after a single login;
+  \item enforces one permission matrix on the server for every request and hides personal fields from departments that do not need them;
+  \item turns operational changes into persisted events that notify the right departments and passengers and create tasks exactly once;
+  \item keeps high-impact changes pending until an authorised person (never the requester) approves them, while allowing an audited urgent path;
+  \item escalates overdue tasks to supervisors and Central Administration exactly once;
+  \item reconstructs the complete history of an incident from saved records, and keeps an immutable audit trail;
+  \item refuses stale edits instead of silently overwriting newer data;
+  \item presents only database-derived numbers on dashboards and reports.
+\end{itemize}
+
+\section{Demonstrated Workflows}
+
+\subsection*{Lost Bag}
+Baggage staff report a High issue for bag TAG100003 on AI 203 $\rightarrow$ Baggage and Flight Ops are notified and receive tasks (Flight Ops: assess impact within 30 min; Baggage: investigate within 2 h) $\rightarrow$ the bag owner (if linked) receives a personal alert $\rightarrow$ the Flight Ops task passes its due time and the Flight Ops supervisor is alerted $\rightarrow$ after 30 more minutes Central Administration is alerted $\rightarrow$ tasks are resolved with notes and the issue is resolved $\rightarrow$ the timeline shows every step with actor and time.
+
+\subsection*{Flight Cancellation}
+Flight Ops staff set 6E 2041 to Cancelled $\rightarrow$ the flight stays unchanged and a request appears in Approvals, due in 15 minutes $\rightarrow$ Central Admin approves $\rightarrow$ the cancellation is applied with the requester as actor, audited, and \ttt{FLIGHT\_CANCELLED} alerts Central Admin, Ground Transport and Baggage, creates a Ground Transport task and alerts passengers with journeys on the flight $\rightarrow$ the requester is told the request was approved.
+
+\subsection*{Gate Maintenance}
+Maintenance reports a jet-bridge fault at gate B6 (flight AI 679) $\rightarrow$ Flight Ops and Ground Transport are alerted, Flight Ops gets ``Reassign gate if needed'' $\rightarrow$ Flight Ops changes the gate, which raises \ttt{GATE\_CHANGED} and alerts Baggage, Passenger Services and passengers on AI 679 $\rightarrow$ Maintenance repairs and resolves the issue.
+
+\subsection*{Passenger Journey}
+A passenger registers DEL $\rightarrow$ BOM (AI 203) $\rightarrow$ BLR (AI 679) $\rightarrow$ AI 203 becomes Delayed $\rightarrow$ the journey shows \emph{Potential impact} with ``Your connection to AI 679 may be affected'' and the passenger receives a notification $\rightarrow$ the passenger asks about wheelchair assistance and receives the reply as a notification.
+
+\section{Traceability}
+\label{sec:trace}
+
+\begin{longtable}{L{5.3cm}L{9.3cm}}
+\caption{Requirement Traceability (NFR-16)}\label{tab:trace}\\
+\toprule
+\textbf{Requirement} & \textbf{Verified by}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Requirement} & \textbf{Verified by}\\
+\midrule
+\endhead
+FR-1.1 -- FR-1.7 (authentication, roles, inactive users) & TC-01, TC-02, TC-03, ROLE2, DEACT\\
+FR-2.1 -- FR-2.7 (authorization, scope, fields) & TC-01, TC-04, TC-05, FIELDS, ROLE3\\
+FR-3.1 -- FR-3.8 (operations, issues, transport, phased departments) & TC-04, TC-06, P8-MNT, P8-ENQ, AUDIT-V\\
+FR-4.1 -- FR-4.6 (public portal, journeys) & TC-05, TC-14, TC-16, PUBLIC\\
+FR-5.1 -- FR-5.8 (events, notifications, tasks) & TC-06, TC-06b, TC-07, TC-08\\
+FR-6.1 -- FR-6.6 (approvals) & TC-09, TC-10, REJECT, APPROVE, URGENT1--3, DELEGATE, ROLE1, SEC-1\\
+FR-7.1 -- FR-7.5 (incident timeline, audit) & TC-08, TC-11, TC-11b, AUDIT, AUDIT-V\\
+FR-8.1 -- FR-8.5 (escalation) & TC-12, TC-13, TC-13b\\
+FR-9.1 -- FR-9.6 (dashboards, reports, settings) & TC-03, admin overview check, manual review\\
+NFR-1 -- NFR-3 (performance) & \ttt{npm run measure}, browser DevTools\\
+NFR-5 (concurrent updates) & TC-15\\
+NFR-6 (idempotent events) & TC-07\\
+NFR-8 -- NFR-11 (security) & TC-01, TC-04, TC-05, SEC-1--4, ID-404, ERR-1, ERR-2, \ttt{.env} not committed, CORS \ttt{CLIENT\_ORIGIN}\\
+\bottomrule
+\end{longtable}
+
+\section{Limitations}
+\label{sec:limits}
+
+The current implementation has the following limitations:
+
+\begin{itemize}
+    \item An operational write and its event are not one database transaction. If the server stops between them, the recovery job retries unprocessed events every 60 seconds, but an event that was never stored cannot be recovered.
+    \item The concurrency check compares versions just before saving, so two saves in the same instant can still race. The Luggage page does not send \ttt{updatedAt}, so the check is not used for luggage edits made from that page (the API supports it).
+    \item Notifications use 30-second polling, not WebSockets.
+    \item The system uses demonstration data only; there are no external airline or baggage feeds, and no email or SMS notifications.
+    \item There is no login rate limiting yet, and the JWT is stored in \ttt{localStorage}, which is readable by scripts if a cross-site scripting flaw were ever introduced.
+    \item Some controllers still return the database error message on validation failures (for example a duplicate-key message), although stack traces are never returned.
+    \item The search box in the top bar is a visual placeholder; searching works on each page's own toolbar.
+    \item The flight form offers fixed lists of airlines, airports and gates.
+    \item Announcement and journey changes, and the creation of enquiries, are not written to the audit log.
+    \item The incident list and overview are built from the latest 1000 events, which is suitable for the demo but not for a large production history.
+\end{itemize}
+
+\section{Security and Privacy}
+
+The application uses bcrypt password hashing, JWT authentication with per-request user reload, a single server-side permission matrix, field allow-lists, id validation, append-only auditing, CORS restricted to the frontend origin, TLS to the database, and JSON-only error responses. Personal data is minimised in event payloads, timelines, public endpoints and Flight Ops luggage views.
+
+Before production deployment, the system should additionally receive login rate limiting, HTTP security headers, HTTPS for the API, secret management outside \ttt{.env} files, monitoring and backups, and comprehensive security testing. If a \ttt{.env} file is ever shared (for example inside a project archive), the MongoDB password and \ttt{JWT\_SECRET} must be changed and Atlas network access should not be left open to \ttt{0.0.0.0/0}.
+
+\section{Analysis}
+
+The layered design separates presentation, API logic and data. Inside the API, the separation of routes, middleware, controllers, services and configuration means that, for example, a new sensitive change type is added in \ttt{config/approvals.js} and one controller, a new notification route is one impact rule, and a new permission is one line in the matrix.
+
+\section{Centralization}
+
+A major benefit of SAMS is that every department works in the same application on the same data. Instead of separate applications, information flows automatically: Flight Ops changes reach Baggage and Ground Transport, Maintenance faults reach Flight Ops, and every change that concerns a passenger reaches that passenger.
+
+\section{Trade-Offs}
+
+\begin{itemize}
+  \item \textbf{Polling vs. push:} 30-second polling is simple and reliable but adds up to 30 seconds of delay in the bell (the notification itself is created within the NFR-3 target).
+  \item \textbf{Reload user per request:} one extra database read per request, in exchange for immediate deactivation and role changes.
+  \item \textbf{In-process events:} simpler than a message broker, with idempotency and a recovery job compensating for the lack of transactions.
+  \item \textbf{Optimistic concurrency:} no locks, at the cost of occasionally asking a user to reload and repeat an edit.
+  \item \textbf{Configuration over code:} rules are easy to change, but must be kept consistent between the backend configuration and the frontend labels.
+\end{itemize}
+
+\section{Maintainability}
+
+The code base is organised so that each concern has one home: access in \ttt{permissions.js}, sensitive-change policy in \ttt{approvals.js}, escalation in \ttt{escalationRules.js}, notifications in \ttt{impactRules.js}, flight writes in \ttt{applyChanges.js}. Requirement identifiers in code comments link the implementation to the SRS, the README documents setup, API and testing, and the automated test protects existing behaviour when new phases are added.
+% =========================================================
+% CHAPTER 6
+% =========================================================
+\chapter{Detailed System Description}
+
+\section{System Workflow and Component Interaction}
+
+SAMS follows a clear request--response workflow between the frontend, the backend and the database. The React frontend presents the interface for the signed-in user's role and department and collects user actions. Each action becomes an HTTP request sent by Axios to the Express.js API, carrying the JWT. The API authenticates the request, reloads the user, checks the permission matrix, validates identifiers and references, applies the business rules, and reads or writes MongoDB through Mongoose.
+
+What distinguishes SAMS from a plain CRUD application is the second half of the workflow. After a significant change has been saved, the backend writes an audit entry and raises an operational event. The event engine applies the impact rules and creates notifications and tasks for other departments and for affected passengers. Those users see the new notification within 30 seconds through the bell, open the incident timeline, work on their task and resolve it; every one of those steps is again stored and audited. In parallel, the escalation timer watches task due times and the recovery timer retries any event whose processing failed.
+
+The frontend never accesses the database directly. This makes the API the single place for authentication, authorization, validation, auditing and coordination, and keeps the frontend free to change as long as the API contract stays the same.
+
+\section{Authentication and Session Management}
+
+Authentication confirms that a user holds valid registered credentials before any protected data is returned. Every role, not only the administrator, uses the same login page.
+
+At login the backend looks the user up by the normalized email and compares the password with the stored bcrypt hash. Invalid credentials return one generic message, so the response does not reveal whether an email is registered. Deactivated accounts receive a separate 403 message asking them to contact the administrator. On success the backend signs a JWT valid for one day and returns it together with a safe user object (id, name, email, role, department, active flag and the full permission matrix); the password is never returned.
+
+The frontend stores the token and the user object and attaches the token to every request. When the application is reopened, \ttt{GET /api/auth/me} validates the stored token and returns a fresh permission matrix, so a role change made by an administrator is reflected in the interface as well. While this check runs the application shows ``Loading SAMS...'', and if it fails the stored session is removed and the user is sent to the login page, which afterwards returns them to the page they originally requested.
+
+Because the backend reloads the user on every request, deactivating an account blocks it immediately, even though its token has not expired (test DEACT). Logout clears the stored token and user on the client; a 401 from any request does the same automatically.
+
+\section{Authorization and Protected API Design}
+
+Authentication establishes \emph{who} sends a request; authorization decides \emph{what} that user may do. In SAMS authorization has three levels:
+
+\begin{enumerate}
+  \item \textbf{Resource and action} -- \ttt{authorize(resource, action)} consults the single permission matrix (Table~\ref{tab:perm}). A department may write only what it owns.
+  \item \textbf{Scope} -- rules marked \ttt{:own} restrict passengers to records linked to them; other records are reported as not found. Tasks and incidents are restricted to the user's department inside the controller.
+  \item \textbf{Business rules} -- for example, who may approve which change type, who may use the urgent path, who may assign tasks, and the rules protecting Super Admin accounts and one's own account.
+\end{enumerate}
+
+A missing, invalid or expired token, a deleted user or a deactivated user produces 401; a valid user without permission produces 403. These are kept distinct so that the client can distinguish ``please log in again'' from ``you are not allowed''. Because all checks are on the server, calling the API directly (for example with a tool such as Postman) gives no more access than the interface: the frontend only hides buttons and pages that the server would refuse anyway.
+
+\section{Operational Module Design}
+
+The operational modules are Flights, Luggage, Baggage Issues, Ground Transport, Maintenance Issues, Service Enquiries, Passenger Updates, Passenger Journeys, Announcements, Visitors and Staff. Each is owned by one department, and every other department that needs the information receives read-only access or a summary.
+
+The modules share one architectural pattern: a React page (often the generic \ttt{ResourcePage}), an API object in \ttt{lib/api.js}, an Express router with the middleware chain, a controller and a Mongoose model. Modules that matter to other departments additionally raise events: flights (delay, gate change, cancellation), transport (disruption), baggage and maintenance issues (reported, resolved), enquiries (answered) and passenger updates. Modules whose changes can have high impact (flights, transport, users) route sensitive changes through the approval workflow. This common structure keeps the design consistent and made it possible to add the Maintenance and Passenger Services departments in Phase 8 without restructuring the existing modules.
+
+\section{Database and Data Management}
+
+MongoDB Atlas stores 18 collections through Mongoose models (Table~\ref{tab:models}). Schemas define required fields, enumerations, minimum values, maximum lengths, defaults, unique keys and indexes, and every update runs the validators (\ttt{runValidators}). References between collections use ObjectIds; incidents are grouped by correlation ids.
+
+Several database-level mechanisms support correctness:
+
+\begin{itemize}
+  \item \textbf{Unique compound indexes} on notifications (event, recipientKey) and action items (event, ruleKey) together with upserts make event processing idempotent.
+  \item \textbf{Conditional updates} make approval claiming and each escalation step happen exactly once.
+  \item \textbf{Schema hooks} make the audit log append-only: every update, replace and delete query on \ttt{AuditLog} throws ``Audit logs are append-only'', and saving an existing entry is refused.
+  \item \textbf{Change-only audit} records only the fields whose values changed, skips \ttt{\_id}, \ttt{\_\_v}, timestamps and passwords, and compares populated references by id.
+  \item \textbf{Referential checks} in the application prevent luggage and transport from pointing to missing flights and prevent deleting flights that still have linked records.
+\end{itemize}
+
+The demo seed generates all times relative to the current day so that ``today'' views are always populated, and the reset option clears all 18 collections, including the audit log, which only the seed script is allowed to clear.
+
+\section{Frontend and Backend Communication}
+
+Communication uses REST over HTTP with JSON bodies. API routes are organised by function (Table~\ref{tab:apimodules}); list endpoints return \ttt{\{ success, count, data \}}, single-record endpoints \ttt{\{ success, data \}} and changes \ttt{\{ success, message, data \}}. Two special responses support the coordination features:
+
+\begin{itemize}
+  \item \textbf{202 \ttt{\{ pending: true \}}} -- the change was turned into a change request; the frontend shows the message (for example ``Sent for approval: Cancel 6E 517. The flight stays unchanged until approved.'').
+  \item \textbf{409 \ttt{\{ conflict: true, data \}}} -- the record was changed by someone else; the frontend shows the message and reloads the list.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{HTTP Status Codes Used by the API}\label{tab:status}
+\begin{tabular}{L{1.5cm}L{13.1cm}}
+\toprule
+\textbf{Code} & \textbf{Meaning in SAMS}\\
+\midrule
+200 & Read or update succeeded; urgent change applied (\ttt{urgent: true}).\\
+201 & Record created (registration, flight, bag, issue, journey, enquiry, passenger update...).\\
+202 & Sensitive change stored as a pending change request.\\
+400 & Validation error, missing fields, invalid flight or bag, invalid JSON, reject without reason, resolve without note.\\
+401 & Missing, invalid or expired token; user no longer exists; account deactivated; wrong login.\\
+403 & Not permitted by the matrix; deactivated account at login; self-approval; urgent path not allowed; Super Admin protections.\\
+404 & Record not found, malformed id, another passenger's record, uninvolved incident, unknown API route.\\
+409 & Duplicate email; stale edit; flight with linked records; request already pending or decided; record changed since request.\\
+413 & Request body too large.\\
+500 & Unexpected server error (details only in the server log).\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This separation also makes debugging straightforward: a failure can be located at the frontend request, the route, a middleware, the controller, a service or the database, because each layer has one responsibility and returns its own clear message.
+
+\section{Dashboard, Reports, Settings and User Experience}
+
+The dashboard is no longer a single administrator view. Each department workspace answers the question ``what needs my attention now?'': KPI tiles, the department inbox with open tasks and new notifications, today's relevant records, and a ``needs attention'' list computed from live data (for example Ground Transport sees services whose flight is delayed). Passengers see their own travel; Central Administration sees the cross-department operations overview followed by airport-wide statistics and charts.
+
+Reports show only database-derived counts, and show ``No access'' instead of an invented figure for modules a role cannot read. Settings show the user's role and department, the configured API URL and the colour palette. Throughout the interface, status badges use consistent colours, tables show ``Loading...'' and helpful empty messages, refresh buttons reload data, forms validate required fields, destructive actions ask for confirmation, and resolution notes and rejection reasons are required where the backend requires them. The layout adapts to desktop, tablet and phone widths.
+
+\section{Testing, Limitations and Future Extensions}
+
+The 47 automated checks cover the 16 SRS test cases and 31 additional security, approval, escalation, privacy and Phase 8 checks, and passed in full on 3 November 2026. Performance was measured with a dedicated tool: the p95 response time with 50 concurrent users was 257 ms, 193 ms and 866 ms for the three measured endpoints, and an event produced its notification in 42 ms, all within the targets. The main limitations (Section~\ref{sec:limits}) are the absence of transactions between writes and events, polling instead of push, demonstration data without external feeds, and missing rate limiting.
+
+The architecture is ready for further development: external flight and baggage feeds can create the same operational events that staff actions create today; email or SMS channels can be added as extra notification recipients; WebSockets can replace polling without changing the event engine; and further departments can be added in the same phased way as Maintenance and Passenger Services.
+
+% =========================================================
+% CHAPTER 7
+% =========================================================
+\chapter{Conclusion}
+
+\section{Conclusion}
+
+The Smart Airport Management System provides a centralized, web-based platform in which every airport department, Central Administration, passengers and the public work on the same live information.
+
+The system combines React, Vite, Express.js, Node.js, MongoDB Atlas, Mongoose, JWT authentication and bcrypt password hashing with a role-and-department permission model, an event engine with impact rules, an approval workflow with an urgent path, automatic overdue escalation, incident timelines, an append-only audit log and optimistic concurrency control.
+
+Compared with the initial administrator-centric prototype, the final system provides dedicated workspaces for five departments, passengers and administrators, and coordinates their work automatically. All 47 automated checks, including the 16 SRS test cases, pass.
+
+\section{Findings}
+
+\begin{itemize}
+  \item A modular full-stack architecture can consolidate many airport functions into one application without making any single part complex.
+  \item Keeping access rules, approval policy, escalation policy and impact rules in configuration made it possible to add two departments late in the project with little change to existing code.
+  \item Persisting events before processing them, together with unique indexes, gives reliable, duplicate-free coordination without a separate message broker.
+  \item Server-side authorization, field allow-lists and per-request user reload closed real security gaps that were found and verified by automated tests.
+  \item Building timelines only from stored records makes the history of every incident verifiable.
+\end{itemize}
+
+\section{Future Work}
+
+Future development can include:
+
+\begin{itemize}
+    \item Integration with external flight-status and baggage-tracking feeds.
+    \item Email and SMS notifications.
+    \item Real-time updates with WebSockets instead of polling.
+    \item Airport map and gate visualization.
+    \item Advanced analytics and exports (CSV/PDF) for reports.
+    \item A working global search across modules.
+    \item Production hardening: login rate limiting, security headers, HTTPS deployment, secret management, monitoring, backups and load testing.
+    \item Database transactions for operational writes and their events.
+    \item Deployment to a cloud environment.
+\end{itemize}
+
+% =========================================================
+% REFERENCES
+% =========================================================
+\chapter*{References}
+\addcontentsline{toc}{chapter}{References}
+
+\begin{enumerate}[nosep]
+    \item React Documentation, React.js. \url{https://react.dev/}
+    \item React Router Documentation. \url{https://reactrouter.com/}
+    \item Express.js Documentation. \url{https://expressjs.com/}
+    \item Node.js Documentation. \url{https://nodejs.org/}
+    \item MongoDB Documentation. \url{https://www.mongodb.com/docs/}
+    \item Mongoose Documentation. \url{https://mongoosejs.com/docs/}
+    \item Axios Documentation. \url{https://axios-http.com/}
+    \item JSON Web Tokens. \url{https://jwt.io/}
+    \item bcrypt.js. \url{https://github.com/dcodeIO/bcrypt.js}
+    \item Vite Documentation. \url{https://vite.dev/}
+    \item Tailwind CSS Documentation. \url{https://tailwindcss.com/docs}
+    \item Recharts Documentation. \url{https://recharts.org/}
+    \item Lucide Icons. \url{https://lucide.dev/}
+    \item Git Documentation. \url{https://git-scm.com/doc}
+    \item GitHub Documentation. \url{https://docs.github.com/}
+    \item Group 5, \emph{SAMS Software Requirements Specification} (\ttt{SAMS\_SRS.pdf}).
+\end{enumerate}
+% =========================================================
+% APPENDICES
+% =========================================================
+\appendix
+
+\chapter{Authentication Endpoints}
+
+\begin{table}[H]
+\centering
+\caption{Authentication API Endpoints}\label{tab:authapi}
+\begin{tabular}{L{1.6cm}L{4cm}L{9cm}}
+\toprule
+\textbf{Method} & \textbf{Endpoint} & \textbf{Purpose}\\
+\midrule
+POST & /api/auth/register & Create a Passenger account (name, email, password $\geq$ 6 characters; any role is ignored); returns token and user (201).\\
+POST & /api/auth/login & Authenticate and return a JWT (1 day) and the user with permissions; 401 wrong credentials, 403 deactivated.\\
+GET & /api/auth/me & Current user with permission matrix (requires token).\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\chapter{Complete API Endpoints}
+\label{app:api}
+
+All paths are relative to \ttt{/api}. ``Login'' means \ttt{protect} only; otherwise the permission is shown as \emph{resource:action}.
+
+{\small
+\begin{longtable}{L{1.7cm}L{4.4cm}L{4.4cm}L{4.1cm}}
+\caption{Operational and Coordination API Endpoints}\label{tab:api}\\
+\toprule
+\textbf{Method} & \textbf{Endpoint} & \textbf{Permission} & \textbf{Notes}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Method} & \textbf{Endpoint} & \textbf{Permission} & \textbf{Notes}\\
+\midrule
+\endhead
+GET & /public/flights & none & Allow-listed fields, by departure\\
+GET & /public/transport & none & Scheduled and In Transit only\\
+GET & /public/announcements & none & Published only\\
+\midrule
+GET, POST & /flights & flights:read / create & \\
+GET, PUT, DELETE & /flights/:id & flights:read / update / delete & PUT: checkVersion, approval for sensitive changes, \ttt{urgentReason}; DELETE: approval\\
+GET, POST & /luggage & luggage:read / create & POST: validateFlightRef; own scope; hidden fields\\
+GET, PUT, DELETE & /luggage/:id & luggage:read / update / delete & PUT: checkVersion, validateFlightRef\\
+GET, POST & /transportation & transportation:read / create & POST: validateFlightRef\\
+GET, PUT, DELETE & /transportation/:id & transportation:read / update / delete & PUT: checkVersion; DELETE: approval\\
+GET, POST & /visitors & visitors:read / create & \\
+GET, PUT, DELETE & /visitors/:id & visitors:read / update / delete & \\
+GET, POST & /staff & staff:read / create & \\
+GET, PUT, DELETE & /staff/:id & staff:read / update / delete & \\
+\midrule
+GET, POST & /passenger/journeys & journeys:read / create & Own journeys with state and alerts\\
+PATCH, DELETE & /passenger/journeys/:id & journeys:update / delete & Owner only (404 otherwise)\\
+GET, POST & /announcements & announcements:read / create & \\
+PUT, DELETE & /announcements/:id & announcements:update / delete & \\
+\midrule
+GET, POST & /baggage-issues & baggageIssues:read / create & POST raises event\\
+PATCH & /baggage-issues/:id & baggageIssues:update & Resolution note required to resolve\\
+GET, POST & /maintenance-issues & maintenanceIssues:read / create & POST raises event\\
+PATCH & /maintenance-issues/:id & maintenanceIssues:update & \\
+GET, POST & /enquiries & enquiries:read / create & \ttt{?status=}; own scope\\
+PATCH & /enquiries/:id & enquiries:update & Reply notifies the passenger\\
+GET & /passenger-updates & passengerUpdates:read & Sent updates with counts\\
+GET & /passenger-updates/flights & passengerUpdates:read & Flights with passenger counts\\
+POST & /passenger-updates & passengerUpdates:create & Title $\leq$120, message $\leq$500\\
+\midrule
+GET & /notifications & login & \ttt{?status=} \ttt{unacknowledged}, \ttt{\&limit=} (default 50, max 200)\\
+GET & /notifications/unread-count & login & Polled every 30 s\\
+POST & /notifications/:id/\newline acknowledge & login & Own inboxes only\\
+GET & /action-items & actionItems:read & \ttt{?status=open}; own department\\
+GET & /action-items/team & actionItems:update & Active members of own department\\
+PATCH & /action-items/:id & actionItems:update & status, resolution, assignee (supervisor)\\
+GET & /incidents & incidents:read & \ttt{?status=open}\\
+GET & /incidents/:key/timeline & incidents:read & Involved departments only\\
+GET & /change-requests & changeRequests:read & \ttt{?status=pending}; max 300\\
+POST & /change-requests/:id/approve & changeRequests:read & Approver rules in controller\\
+POST & /change-requests/:id/reject & changeRequests:read & Reason required\\
+POST & /change-requests/:id/review & changeRequests:read & Central/Super Admin; urgent changes\\
+\midrule
+GET, POST & /admin/users & users:read / create & \\
+PATCH, PUT & /admin/users/:id & users:update & Role change $\rightarrow$ 202 pending\\
+GET & /admin/overview & overview:read & Central Admin overview\\
+GET & /departments & login & Falls back to config if not seeded\\
+GET & /audit-logs & auditLogs:read & \ttt{?action=}, \ttt{\&entityType=}, \ttt{\&limit=} (default 200, max 500)\\
+\bottomrule
+\end{longtable}}
+
+\chapter{Project Structure}
+
+\begin{verbatim}
+SAMS new/
+|-- README.md                  project guide (setup, API, testing)
+|-- new frontend/              React + Vite app
+|   |-- .env.example           VITE_API_URL
+|   |-- index.html, vite.config.js, tailwind.config.js,
+|   |   postcss.config.js, package.json
+|   +-- src/
+|       |-- main.jsx, App.jsx, index.css
+|       |-- context/AuthContext.jsx
+|       |-- lib/       api.js, navItems.js, roles.js
+|       |-- components/ Layout, Topbar, MobileNav, NotificationBell,
+|       |              UserMenu, ResourcePage, DeptInbox,
+|       |              AdminOverview, SectionCard, StatCard
+|       +-- pages/     Workspace, Dashboard, Login, Register,
+|                      PublicPortal, Flights, Luggage, BaggageIssues,
+|                      MaintenanceIssues, Transportation, Enquiries,
+|                      PassengerUpdates, Tasks, Notifications,
+|                      Incidents, IncidentTimeline, Approvals,
+|                      AuditLogs, MyJourneys, Announcements,
+|                      Visitors, Staff, Users, Reports, Settings
+|           +-- dashboards/ FlightOps, Baggage, Transport,
+|                      Maintenance, PassengerServices, Passenger,
+|                      shared.jsx
++-- backend original/
+    |-- backend/               Express API
+    |   |-- .env.example, package.json
+    |   +-- src/
+    |       |-- server.js, seed.js, migrateRoles.js
+    |       |-- config/       db, roles, departments, permissions,
+    |       |                 impactRules, approvals, escalationRules
+    |       |-- middleware/   authMiddleware, authorize, validateId,
+    |       |                 validateFlightRef, checkVersion
+    |       |-- models/       18 Mongoose models
+    |       |-- controllers/  20 controllers
+    |       |-- routes/       21 routers
+    |       |-- services/     eventService, auditService, applyChanges,
+    |       |                 changeRequestService, escalationService
+    |       |-- utils/        pickFields, userResponse, journeyStatus
+    |       +-- tools/        testApi.js, measure.js
+    +-- code/, docs/, journals/, project-proposal/,
+        project-report-prototype-stage/, project-report-final/
+                               course repository template
+\end{verbatim}
+
+\chapter{Deployment and Execution}
+\label{app:deploy}
+
+\section*{Requirements}
+
+Node.js 20 or newer, a MongoDB Atlas cluster, and a modern browser. In MongoDB Atlas, add the current IP address under \emph{Security $\rightarrow$ Network Access} (and again whenever the IP changes).
+
+\section*{Backend}
+
+All backend commands are run from the \ttt{backend original/backend} folder; from any other folder npm fails with \ttt{ENOENT ... package.json}.
+
+\begin{verbatim}
+cd "backend original\backend"
+npm install
+copy .env.example .env        (then fill in the values)
+npm run seed:reset            (deletes all SAMS data, loads demo data)
+npm run dev                   (type "rs" + Enter to restart)
+\end{verbatim}
+
+The console then shows \ttt{MongoDB connected successfully} and \ttt{Server running on port 5000}.
+
+\begin{table}[H]
+\centering
+\caption{Backend Environment Variables}\label{tab:env}
+\begin{tabular}{L{4.6cm}L{10cm}}
+\toprule
+\textbf{Key} & \textbf{Meaning}\\
+\midrule
+\ttt{MONGO\_URI} & MongoDB Atlas connection string\\
+\ttt{PORT} & API port (5000)\\
+\ttt{JWT\_SECRET} & Long random string, e.g. from \ttt{node -e "console.log(require('crypto') .randomBytes(32).toString('hex'))"}\\
+\ttt{CLIENT\_ORIGIN} & Frontend origin(s) allowed by CORS, comma-separated, e.g. \ttt{http://localhost:5173}\\
+\ttt{DB\_ALLOW\_INVALID\_CERTS} & \ttt{false}; \ttt{true} only on networks that break TLS certificate checks (local development only)\\
+\ttt{ESCALATION\_CHECK\_SECONDS} & Overdue-task check interval in seconds (default 60)\\
+\ttt{TEST\_API\_URL}, \ttt{MEASURE\_URL}, \ttt{MEASURE\_PASSWORD} & Optional overrides for the test and measurement tools\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Backend Scripts}\label{tab:scripts}
+\begin{tabular}{L{4.2cm}L{10.4cm}}
+\toprule
+\textbf{Command} & \textbf{What it does}\\
+\midrule
+\ttt{npm run dev} & Start with automatic restart (nodemon)\\
+\ttt{npm start} & Start with Node\\
+\ttt{npm run seed} & Add missing demo data (never deletes)\\
+\ttt{npm run seed:reset} & Delete all SAMS data, then load fresh demo data\\
+\ttt{npm run test:api} & Automated API test, 47 checks (needs fresh demo data and a running backend)\\
+\ttt{npm run measure} & Performance check for NFR-1 and NFR-3 (backend must be running)\\
+\ttt{npm run migrate:roles} & Convert accounts from the prototype roles\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Frontend}
+
+\begin{verbatim}
+cd "new frontend"
+npm install
+copy .env.example .env        (VITE_API_URL=http://localhost:5000/api)
+npm run dev                   (opens on http://localhost:5173)
+\end{verbatim}
+
+\ttt{npm run build} creates a production build in \ttt{dist/} and \ttt{npm run preview} serves it locally.
+
+\section*{Before Sharing the Project}
+
+\ttt{.env} files and \ttt{node\_modules} folders are listed in \ttt{.gitignore} and must be deleted before the project is zipped or submitted. If a \ttt{.env} file was ever shared, the MongoDB Atlas password and \ttt{JWT\_SECRET} must be changed.
+
+\chapter{Demo Accounts and Demo Data}
+\label{app:demo}
+
+All demo accounts use the password \ttt{Sams@123}.
+
+\begin{table}[H]
+\centering
+\caption{Demo Accounts}\label{tab:demousers}
+\small\begin{tabular}{L{6.6cm}L{4.4cm}L{3.4cm}}
+\toprule
+\textbf{Email} & \textbf{Name and role} & \textbf{Department}\\
+\midrule
+superadmin@sams.com & Super Admin & --\\
+admin@sams.com & Admin User, Central Admin & --\\
+flightops@sams.com & Riya, Staff & Flight Operations\\
+flightops.supervisor@sams.com & Vikram, Supervisor & Flight Operations\\
+baggage@sams.com & Arjun, Staff & Baggage Handling\\
+baggage.supervisor@sams.com & Meera, Supervisor & Baggage Handling\\
+transport@sams.com & Kabir, Staff & Ground Transport\\
+transport.supervisor@sams.com & Sana, Supervisor & Ground Transport\\
+maintenance@sams.com & Rohit, Staff & Maintenance\\
+maintenance.supervisor@sams.com & Farhan, Supervisor & Maintenance\\
+passenger.services@sams.com & Pooja, Staff & Passenger Services\\
+passenger.services.supervisor@sams.com & Anjali, Supervisor & Passenger Services\\
+passenger@sams.com & Neha, Passenger & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Demo Flights (times relative to the day of seeding)}\label{tab:demoflights}
+\begin{tabular}{L{1.8cm}L{2cm}L{2.4cm}L{1.2cm}L{2.2cm}L{4.4cm}}
+\toprule
+\textbf{Flight} & \textbf{Airline} & \textbf{Route} & \textbf{Gate} & \textbf{Status} & \textbf{Departure -- arrival}\\
+\midrule
+AI 203 & Air India & DEL $\rightarrow$ BOM & A3 & Boarding & today 14:30 -- 16:50\\
+6E 517 & IndiGo & BLR $\rightarrow$ DEL & B1 & Scheduled & today 15:10 -- 17:25\\
+SG 372 & SpiceJet & CCU $\rightarrow$ BLR & C4 & Delayed & today 16:20 -- 19:10\\
+EK 541 & Emirates & DXB $\rightarrow$ DEL & A1 & Scheduled & today 17:05 -- 18:45\\
+AI 679 & Air India & BOM $\rightarrow$ BLR & B6 & Scheduled & today 19:00 -- 20:45\\
+6E 2041 & IndiGo & DEL $\rightarrow$ CCU & C2 & Scheduled & tomorrow 08:15 -- 10:25\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Other demo records:
+
+\begin{itemize}
+  \item \textbf{Luggage:} TAG100001 Neha Sharma (AI 203, 18.5 kg, checked-in, linked to passenger@), TAG100002 Rahul Verma (AI 203, in-transit), TAG100003 Anita Rao (AI 203, lost), TAG100004 Vikram Singh (6E 517), TAG100005 Priya Nair (SG 372), TAG100006 Omar Khan (EK 541, arrived), TAG100007 Sara Joseph (EK 541, claimed).
+  \item \textbf{Transport:} DL01-CB-1001 cab T3 $\rightarrow$ Connaught Place for EK 541 (Scheduled), DL01-SH-2001 shuttle T3 $\rightarrow$ T1 for AI 203 (In Transit), DL01-CB-1002 cab T3 $\rightarrow$ Gurugram for 6E 517 (Scheduled).
+  \item \textbf{Staff records:} EMP101 to EMP105 across Baggage Handling, Flight Operations, Ground Transport and Maintenance (EMP105 Inactive, night shift).
+  \item \textbf{Visitors:} VP-0001 Rohan Gupta (vendor meeting, Active today) and VP-0002 Tanya Bose (interview, Registered for tomorrow).
+  \item \textbf{Announcements:} ``Welcome to SAMS Airport'' and ``Security check times'' (Published), ``Terminal 2 maintenance (draft)'' (Draft, never public).
+  \item \textbf{Journey:} passenger@ -- ``Delhi to Bengaluru via Mumbai'': AI 203 then AI 679.
+  \item \textbf{Incident:} High baggage issue for lost bag TAG100003 on AI 203 with notifications and tasks; the Flight Ops task is already overdue, so the Flight Ops supervisor is alerted within a minute of starting the server.
+  \item \textbf{Approval:} pending request by Riya (Flight Ops) to cancel 6E 2041.
+  \item \textbf{Maintenance:} jet bridge at gate B6, Terminal 3 pier B, linked to AI 679, High: ``Hydraulic fault -- bridge cannot dock with the aircraft''.
+  \item \textbf{Enquiry:} Neha's open enquiry ``Wheelchair assistance'' about AI 203.
+  \item \textbf{Impact rules:} the 12 default rules of Table~\ref{tab:impact}.
+\end{itemize}
+
+\end{document}
